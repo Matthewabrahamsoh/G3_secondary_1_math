@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secondary 1 Mathematics — G3 Comprehensive Teaching Resource</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f6f1;--ink:#1a1710;--card:#ffffff;
+  --num:#1a3a5c;--num-l:#dce8f5;--num-m:#4a90d9;
+  --alg:#2d5a27;--alg-l:#d8edcf;--alg-m:#52a846;
+  --geo:#7a3200;--geo-l:#fde8d2;--geo-m:#d4691e;
+  --stat:#5a1a5a;--stat-l:#f0d8f0;--stat-m:#a04aa0;
+  --gold:#c9992a;--rule:#e0dbd0;--muted:#8a846a;
+  --slate:#3a3620;--accent:#c05a20;--hl:#faf7f0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lato',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;}
+header{background:var(--ink);color:#f8f6f1;padding:2.8rem 4rem;position:relative;overflow:hidden;}
+header::after{content:'∑∫π';position:absolute;right:20px;bottom:-20px;font-size:10rem;color:rgba(255,255,255,0.04);pointer-events:none;line-height:1;font-family:'Libre Baskerville',serif;}
+.htag{font-family:'Fira Code',monospace;font-size:0.7rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;margin-bottom:0.6rem;}
+header h1{font-family:'Libre Baskerville',serif;font-size:clamp(2rem,4vw,3rem);line-height:1.15;}
+header h1 em{font-style:italic;color:var(--gold);}
+.hchips{display:flex;gap:0.6rem;margin-top:1rem;flex-wrap:wrap;}
+.chip{font-family:'Fira Code',monospace;font-size:0.68rem;letter-spacing:0.08em;padding:0.3rem 0.8rem;border-radius:4px;font-weight:600;text-transform:uppercase;}
+.cn{background:var(--num);color:white;}.ca{background:var(--alg);color:white;}
+.cg{background:var(--geo);color:white;}.cs{background:var(--stat);color:white;}
+.topic-nav{background:#141210;padding:0 4rem;display:flex;overflow-x:auto;border-top:1px solid rgba(255,255,255,0.06);}
+.topic-nav::-webkit-scrollbar{height:2px;}.topic-nav::-webkit-scrollbar-thumb{background:var(--gold);}
+.tab-btn{background:none;border:none;cursor:pointer;color:rgba(248,246,241,0.4);font-family:'Lato',sans-serif;font-size:0.82rem;font-weight:700;padding:1rem 1.2rem;border-bottom:2.5px solid transparent;white-space:nowrap;transition:all 0.2s;}
+.tab-btn:hover{color:rgba(248,246,241,0.75);}.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+main{max-width:1160px;margin:0 auto;padding:2.5rem 4rem 4rem;}
+.tp{display:none;animation:fu 0.3s ease;}.tp.active{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.ds{height:4px;margin-bottom:2rem;border-radius:2px;}
+.dn{background:linear-gradient(90deg,var(--num),var(--num-m));}
+.da{background:linear-gradient(90deg,var(--alg),var(--alg-m));}
+.dg{background:linear-gradient(90deg,var(--geo),var(--geo-m));}
+.dst{background:linear-gradient(90deg,var(--stat),var(--stat-m));}
+.th{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start;padding-bottom:1.8rem;border-bottom:1.5px solid var(--rule);margin-bottom:2rem;}
+.tn{font-family:'Fira Code',monospace;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;}
+.tt{font-family:'Libre Baskerville',serif;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.2;}
+.td{font-size:0.92rem;color:var(--slate);max-width:620px;margin-top:0.5rem;line-height:1.8;}
+.sb{background:var(--ink);color:#f8f6f1;font-family:'Fira Code',monospace;font-size:0.67rem;letter-spacing:0.1em;padding:0.4rem 0.9rem;border-radius:4px;white-space:nowrap;text-transform:uppercase;}
+.sl{font-family:'Fira Code',monospace;font-size:0.67rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.9rem;display:flex;align-items:center;gap:0.8rem;}
+.sl::after{content:'';flex:1;height:1px;background:var(--rule);}
+.objs{background:var(--card);border:1.5px solid var(--rule);border-radius:8px;padding:1.3rem 1.6rem;margin-bottom:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.8rem;}
+.oi{display:flex;gap:0.6rem;align-items:flex-start;font-size:0.86rem;color:var(--slate);}
+.od{width:6px;height:6px;background:var(--accent);border-radius:50%;margin-top:0.52rem;flex-shrink:0;}
+/* CONCEPT CARDS */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;margin-bottom:2rem;}
+.cc{background:var(--card);border:1.5px solid var(--rule);border-radius:8px;padding:1.4rem 1.5rem;position:relative;overflow:hidden;}
+.cc.num::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--num);}
+.cc.alg::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--alg);}
+.cc.geo::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--geo);}
+.cc.sta::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--stat);}
+.cc h4{font-family:'Libre Baskerville',serif;font-size:1.08rem;margin-bottom:0.5rem;}
+.cc.num h4{color:var(--num);}.cc.alg h4{color:var(--alg);}.cc.geo h4{color:var(--geo);}.cc.sta h4{color:var(--stat);}
+.cc p{font-size:0.87rem;color:var(--slate);line-height:1.75;}
+.cc ul{font-size:0.87rem;color:var(--slate);padding-left:1.1rem;line-height:1.85;}
+.cc ul li{margin-bottom:0.25rem;}
+.kb{background:var(--hl);border:1px solid var(--rule);border-radius:6px;padding:0.5rem 0.8rem;font-family:'Fira Code',monospace;font-size:0.8rem;color:var(--ink);margin-top:0.8rem;line-height:1.5;}
+/* DIAGRAM PANEL */
+.dp{background:var(--card);border:1.5px solid var(--rule);border-radius:8px;overflow:hidden;margin-bottom:2rem;}
+.dh{padding:0.75rem 1.4rem;font-family:'Fira Code',monospace;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;color:white;}
+.dhn{background:var(--num);}.dha{background:var(--alg);}.dhg{background:var(--geo);}.dhs{background:var(--stat);}
+.db{padding:1.6rem;overflow-x:auto;}
+.dc{padding:0 1.6rem 1.2rem;font-size:0.83rem;color:var(--muted);font-style:italic;line-height:1.65;}
+/* STEP-BY-STEP WORKED EXAMPLE */
+.we{background:var(--card);border:1.5px solid var(--rule);border-radius:8px;overflow:hidden;margin-bottom:2rem;}
+.weh{background:var(--slate);color:white;padding:0.8rem 1.5rem;font-family:'Fira Code',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;display:flex;justify-content:space-between;}
+.web{padding:1.6rem;}
+.weq{background:#faf5ec;border-left:3px solid var(--gold);padding:0.8rem 1rem;border-radius:0 6px 6px 0;font-size:0.92rem;color:var(--slate);margin-bottom:1.4rem;line-height:1.75;font-style:italic;}
+/* Step rows */
+.steps{display:flex;flex-direction:column;gap:0;}
+.step{display:grid;grid-template-columns:auto 1fr;gap:0;margin-bottom:0;}
+.step-left{display:flex;flex-direction:column;align-items:center;width:3.2rem;}
+.step-circle{width:2.2rem;height:2.2rem;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fira Code',monospace;font-size:0.78rem;font-weight:600;flex-shrink:0;z-index:1;}
+.snnum{background:var(--num);}.snalg{background:var(--alg);}.sngeo{background:var(--geo);}.snsta{background:var(--stat);}
+.step-line{width:2px;flex:1;min-height:1rem;margin:0 auto;}
+.lnum{background:rgba(26,58,92,0.15);}.lalg{background:rgba(45,90,39,0.15);}.lgeo{background:rgba(122,50,0,0.15);}.lsta{background:rgba(90,26,90,0.15);}
+.step-right{padding:0.6rem 0 1.2rem 0.8rem;}
+.step-label{font-family:'Fira Code',monospace;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.3rem;}
+.lbnum{color:var(--num);}.lbalg{color:var(--alg);}.lbgeo{color:var(--geo);}.lbsta{color:var(--stat);}
+.step-body{font-size:0.88rem;color:var(--slate);line-height:1.75;}
+.step-body strong{color:var(--ink);}
+.math{font-family:'Fira Code',monospace;background:#f0f4ee;border-radius:4px;padding:0.15rem 0.5rem;font-size:0.85rem;display:inline-block;margin:0.2rem 0;}
+.math-block{font-family:'Fira Code',monospace;background:#f0f4ee;border-radius:6px;padding:0.6rem 1rem;font-size:0.88rem;display:block;margin:0.4rem 0;line-height:1.8;border-left:3px solid var(--gold);}
+.answer-box{background:#fff8e8;border:2px solid var(--gold);border-radius:6px;padding:0.6rem 1rem;font-family:'Fira Code',monospace;font-size:0.9rem;margin-top:0.6rem;color:var(--ink);}
+.tip-box{background:#f0f7ed;border:1px solid var(--alg-l);border-radius:6px;padding:0.6rem 1rem;font-size:0.85rem;color:var(--alg);margin-top:0.5rem;line-height:1.6;}
+.warn-box{background:#fdf4ec;border:1px solid var(--geo-l);border-radius:6px;padding:0.6rem 1rem;font-size:0.85rem;color:var(--geo);margin-top:0.5rem;line-height:1.6;}
+/* MISTAKES */
+.mb{background:#fffaf5;border:1.5px solid #f0d0b0;border-radius:8px;padding:1.3rem 1.5rem;margin-bottom:2rem;}
+.mb h4{font-family:'Libre Baskerville',serif;color:var(--geo);margin-bottom:0.8rem;font-size:1.05rem;}
+.mr{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;margin-bottom:0.7rem;font-size:0.84rem;}
+.mw{background:#fee;border-radius:5px;padding:0.55rem 0.85rem;color:#9a2020;border-left:2.5px solid #e74c3c;}
+.mo{background:#efe;border-radius:5px;padding:0.55rem 0.85rem;color:#1a6a3a;border-left:2.5px solid #27ae60;}
+.mw::before{content:'✗ ';font-weight:700;}.mo::before{content:'✓ ';font-weight:700;}
+/* TIERS */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.3rem;}
+.tc{border-radius:8px;border:1.5px solid var(--rule);overflow:hidden;}
+.tch{padding:1rem 1.3rem;display:flex;align-items:center;gap:0.8rem;}
+.ti{width:2.2rem;height:2.2rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.t1 .tch{background:#dde8f5;border-bottom:1.5px solid #bbd0e8;}.t1 .ti{background:var(--num);color:white;}.t1 .tl{color:var(--num);}
+.t2 .tch{background:#daecd8;border-bottom:1.5px solid #b8dcb5;}.t2 .ti{background:var(--alg);color:white;}.t2 .tl{color:var(--alg);}
+.t3 .tch{background:#fae0d0;border-bottom:1.5px solid #ecc0a0;}.t3 .ti{background:var(--geo);color:white;}.t3 .tl{color:var(--geo);}
+.tl{font-family:'Fira Code',monospace;font-size:0.67rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;}
+.tnm{font-family:'Libre Baskerville',serif;font-size:1rem;margin-top:0.1rem;}
+.tb{padding:1.2rem 1.3rem;background:var(--card);}
+.q{display:flex;gap:0.6rem;margin-bottom:1rem;font-size:0.86rem;align-items:flex-start;}
+.qn{font-family:'Fira Code',monospace;font-size:0.74rem;color:var(--muted);min-width:1.4rem;padding-top:0.05rem;}
+.qt{color:var(--slate);line-height:1.7;}
+.qt .m{font-family:'Fira Code',monospace;background:#f0f4ee;padding:0.1rem 0.35rem;border-radius:3px;font-size:0.82rem;}
+.qtag{display:inline-block;font-family:'Fira Code',monospace;font-size:0.63rem;letter-spacing:0.1em;padding:0.15rem 0.5rem;border-radius:3px;text-transform:uppercase;margin-left:0.3rem;}
+.tr{background:#dde8f5;color:var(--num);}.ta{background:#daecd8;color:var(--alg);}.te{background:#fae0d0;color:var(--geo);}
+.pf{border-top:1.5px solid var(--rule);margin-top:2.5rem;padding-top:1.2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;font-family:'Fira Code',monospace;font-size:0.67rem;color:var(--muted);}
+@media(max-width:900px){header{padding:2rem 1.5rem}.topic-nav{padding:0 1rem}main{padding:2rem 1.5rem 3rem}.mr{grid-template-columns:1fr}.th{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="htag">Singapore MOE · Secondary 1 · G3 Mathematics — Comprehensive Step-by-Step Edition</div>
+  <h1>Mathematics —<br><em>Every Step Explained</em></h1>
+  <div class="hchips">
+    <span class="chip cn">Number Theory</span>
+    <span class="chip ca">Algebra</span>
+    <span class="chip cg">Geometry & Mensuration</span>
+    <span class="chip cs">Statistics</span>
+  </div>
+</header>
+<nav class="topic-nav">
+  <button class="tab-btn active" onclick="showT('t1',this)">1 · Integers & Primes</button>
+  <button class="tab-btn" onclick="showT('t2',this)">2 · Fractions & Decimals</button>
+  <button class="tab-btn" onclick="showT('t3',this)">3 · Ratio, Rate & %</button>
+  <button class="tab-btn" onclick="showT('t4',this)">4 · Algebra</button>
+  <button class="tab-btn" onclick="showT('t5',this)">5 · Geometry</button>
+  <button class="tab-btn" onclick="showT('t6',this)">6 · Statistics</button>
+</nav>
+<main>
+<!-- ======== T1: INTEGERS & PRIMES ======== -->
+<div class="tp active" id="t1">
+<div class="ds dn"></div>
+<div class="th">
+  <div><div class="tn">Topic 01 · Number Theory</div><div class="tt">Integers, Primes &<br>Number Theory</div>
+  <div class="td">Number theory is the study of the properties of whole numbers. It underpins everything from cryptography to everyday problem-solving. Here we master prime factorisation — the building block for HCF, LCM, and understanding divisibility — as well as operations on negative integers and the critical BODMAS order of operations.</div></div>
+  <div class="sb">MOE N1.1–N1.3</div>
+</div>
+<div class="sl">Learning Objectives</div>
+<div class="objs">
+  <div class="oi"><div class="od"></div><span>Find prime factorisation using factor trees and repeated division</span></div>
+  <div class="oi"><div class="od"></div><span>Find HCF and LCM using prime factorisation systematically</span></div>
+  <div class="oi"><div class="od"></div><span>Perform all four operations on negative integers confidently</span></div>
+  <div class="oi"><div class="od"></div><span>Apply BODMAS correctly, including nested brackets and powers</span></div>
+</div>
+<div class="sl">Core Concepts</div>
+<div class="cgrid">
+<div class="cc num"><h4>Prime Factorisation</h4>
+<p>A prime number has exactly two factors: 1 and itself. Every composite (non-prime) number can be expressed as a unique product of prime factors — this is the <strong>Fundamental Theorem of Arithmetic</strong>.</p>
+<p style="margin-top:0.6rem;"><strong>Two methods:</strong></p>
+<ul>
+<li><strong>Factor tree:</strong> Repeatedly split into factor pairs until all branches end in primes.</li>
+<li><strong>Repeated division:</strong> Divide by the smallest prime that fits, then continue dividing until the result is 1.</li>
+</ul>
+<p style="margin-top:0.6rem;">Always write in <strong>index notation</strong>: <em>e.g.</em> 360 = 2³ × 3² × 5 (primes in ascending order).</p>
+<div class="kb">Every integer ≥ 2 has a unique prime factorisation</div></div>
+<div class="cc num"><h4>HCF and LCM</h4>
+<p><strong>HCF (Highest Common Factor)</strong> = the largest number that divides all given numbers exactly. To find: take common prime factors at their <em>lowest</em> powers.</p>
+<p style="margin-top:0.5rem;"><strong>LCM (Lowest Common Multiple)</strong> = the smallest number divisible by all given numbers. To find: take all prime factors at their <em>highest</em> powers.</p>
+<p style="margin-top:0.5rem;"><strong>Golden relationship:</strong> For any two numbers a and b: HCF(a,b) × LCM(a,b) = a × b. Use this to verify answers.</p>
+<div class="kb">HCF → lowest powers of common factors<br>LCM → highest powers of ALL factors</div></div>
+<div class="cc num"><h4>Operations on Negative Integers</h4>
+<ul>
+<li><strong>Adding negatives:</strong> −3 + (−5) = −8 (move further left on number line)</li>
+<li><strong>Subtracting negatives:</strong> 4 − (−3) = 4 + 3 = 7 (subtracting a negative = adding its positive)</li>
+<li><strong>Multiplying/Dividing:</strong> same signs → positive; different signs → negative</li>
+</ul>
+<p style="margin-top:0.6rem;"><strong>Sign rules for × and ÷:</strong><br>
+(+)(+) = + &nbsp;|&nbsp; (−)(−) = + &nbsp;|&nbsp; (+)(−) = − &nbsp;|&nbsp; (−)(+) = −</p>
+<div class="kb">Same signs → + &nbsp;&nbsp; Different signs → −</div></div>
+<div class="cc num"><h4>BODMAS — Order of Operations</h4>
+<p><strong>B</strong>rackets → <strong>O</strong>rders (powers and roots) → <strong>D</strong>ivision / <strong>M</strong>ultiplication (left to right) → <strong>A</strong>ddition / <strong>S</strong>ubtraction (left to right)</p>
+<p style="margin-top:0.6rem;"><strong>Critical rules:</strong></p>
+<ul>
+<li>Division and multiplication have equal priority — work LEFT to RIGHT</li>
+<li>Addition and subtraction have equal priority — work LEFT to RIGHT</li>
+<li>Nested brackets: work innermost first</li>
+<li>−3² = −9 (square applies to 3 only); (−3)² = 9 (square applies to −3)</li>
+</ul>
+<div class="kb">B · O · DM (L→R) · AS (L→R)</div></div>
+</div>
+
+<div class="sl">Diagram — Prime Factorisation: Factor Tree vs Repeated Division</div>
+<div class="dp">
+<div class="dh dhn"><span>Figure 1.1 — Two Methods for Prime Factorisation of 360</span><span>Number Theory</span></div>
+<div class="db" style="display:flex;justify-content:center;gap:4rem;flex-wrap:wrap;align-items:flex-start;">
+<!-- Factor Tree -->
+<div>
+<svg width="240" height="230" viewBox="0 0 240 230" font-family="'Lato',sans-serif" font-size="13">
+<text x="120" y="15" text-anchor="middle" font-size="11" font-family="'Fira Code',monospace" fill="#7a8c70" letter-spacing="0.1em">FACTOR TREE</text>
+<!-- 360 -->
+<circle cx="120" cy="38" r="20" fill="#dce8f5" stroke="#1a3a5c" stroke-width="1.5"/>
+<text x="120" y="43" text-anchor="middle" font-weight="700" fill="#1a3a5c">360</text>
+<!-- Split to 2 and 180 -->
+<line x1="105" y1="55" x2="65" y2="78" stroke="#1a3a5c" stroke-width="1.3"/>
+<line x1="135" y1="55" x2="175" y2="78" stroke="#1a3a5c" stroke-width="1.3"/>
+<circle cx="60" cy="90" r="16" fill="#1a3a5c"/>
+<text x="60" y="95" text-anchor="middle" fill="white" font-weight="700">2</text>
+<circle cx="180" cy="90" r="18" fill="#dce8f5" stroke="#1a3a5c" stroke-width="1.5"/>
+<text x="180" y="95" text-anchor="middle" font-weight="700" fill="#1a3a5c">180</text>
+<!-- 180 splits to 2 and 90 -->
+<line x1="168" y1="106" x2="148" y2="130" stroke="#1a3a5c" stroke-width="1.3"/>
+<line x1="192" y1="106" x2="212" y2="130" stroke="#1a3a5c" stroke-width="1.3"/>
+<circle cx="143" cy="142" r="16" fill="#1a3a5c"/>
+<text x="143" y="147" text-anchor="middle" fill="white" font-weight="700">2</text>
+<circle cx="217" cy="142" r="16" fill="#dce8f5" stroke="#1a3a5c" stroke-width="1.5"/>
+<text x="217" y="147" text-anchor="middle" font-weight="700" fill="#1a3a5c">90</text>
+<!-- 90 splits to 2 and 45 -->
+<line x1="207" y1="156" x2="197" y2="177" stroke="#1a3a5c" stroke-width="1.3"/>
+<line x1="227" y1="156" x2="237" y2="177" stroke="#1a3a5c" stroke-width="1.3"/>
+<circle cx="192" cy="188" r="16" fill="#1a3a5c"/>
+<text x="192" y="193" text-anchor="middle" fill="white" font-weight="700">2</text>
+<circle cx="237" cy="188" r="14" fill="#dce8f5" stroke="#1a3a5c" stroke-width="1.5"/>
+<text x="237" y="193" text-anchor="middle" font-weight="700" fill="#1a3a5c">45</text>
+<!-- 45 note -->
+<text x="237" y="210" text-anchor="middle" font-size="9" fill="#7a8c70">= 3²×5</text>
+<!-- Result -->
+<text x="120" y="225" text-anchor="middle" font-size="10" fill="#1a3a5c" font-family="'Fira Code',monospace">360 = 2³ × 3² × 5</text>
+</svg>
+</div>
+<!-- Repeated Division -->
+<div>
+<svg width="240" height="230" viewBox="0 0 240 230" font-family="'Lato',sans-serif" font-size="13">
+<text x="120" y="15" text-anchor="middle" font-size="11" font-family="'Fira Code',monospace" fill="#7a8c70" letter-spacing="0.1em">REPEATED DIVISION</text>
+<rect x="10" y="25" width="220" height="178" rx="6" fill="#f8f6f1" stroke="#dce8f5" stroke-width="1.5"/>
+<!-- Division table -->
+<text x="55" y="50" text-anchor="end" font-family="'Fira Code',monospace" font-size="13" fill="#1a3a5c" font-weight="600">2</text>
+<line x1="60" y1="38" x2="60" y2="53" stroke="#1a3a5c" stroke-width="1.5"/>
+<line x1="60" y1="53" x2="230" y2="53" stroke="#1a3a5c" stroke-width="1.5"/>
+<text x="80" y="50" font-family="'Fira Code',monospace" font-size="13" fill="#1a3a5c">360</text>
+<text x="55" y="76" text-anchor="end" font-family="'Fira Code',monospace" font-size="13" fill="#1a3a5c" font-weight="600">2</text>
+<line x1="60" y1="64" x2="60" y2="79" stroke="#1a3a5c" stroke-width="1.5"/>
+<line x1="60" y1="79" x2="230" y2="79" stroke="#1a3a5c" stroke-width="1.5"/>
+<text x="80" y="76" font-family="'Fira Code',monospace" font-size="13" fill="#3a3620">180</text>
+<text x="55" y="102" text-anchor="end" font-family="'Fira Code',monospace" font-size="13" fill="#1a3a5c" font-weight="600">2</text>
+<line x1="60" y1="90" x2="60" y2="105" stroke="#1a3a5c" stroke-width="1.5"/>
+<line x1="60" y1="105" x2="230" y2="105" stroke="#1a3a5c" stroke-width="1.5"/>
+<text x="80" y="102" font-family="'Fira Code',monospace" font-size="13" fill="#3a3620">90</text>
+<text x="55" y="128" text-anchor="end" font-family="'Fira Code',monospace" font-size="13" fill="#1a3a5c" font-weight="600">3</text>
+<line x1="60" y1="116" x2="60" y2="131" stroke="#1a3a5c" stroke-width="1.5"/>
+<line x1="60" y1="131" x2="230" y2="131" stroke="#1a3a5c" stroke-width="1.5"/>
+<text x="80" y="128" font-family="'Fira Code',monospace" font-size="13" fill="#3a3620">45</text>
+<text x="55" y="154" text-anchor="end" font-family="'Fira Code',monospace" font-size="13" fill="#1a3a5c" font-weight="600">3</text>
+<line x1="60" y1="142" x2="60" y2="157" stroke="#1a3a5c" stroke-width="1.5"/>
+<line x1="60" y1="157" x2="230" y2="157" stroke="#1a3a5c" stroke-width="1.5"/>
+<text x="80" y="154" font-family="'Fira Code',monospace" font-size="13" fill="#3a3620">15</text>
+<text x="55" y="180" text-anchor="end" font-family="'Fira Code',monospace" font-size="13" fill="#1a3a5c" font-weight="600">5</text>
+<line x1="60" y1="168" x2="60" y2="183" stroke="#1a3a5c" stroke-width="1.5"/>
+<line x1="60" y1="183" x2="230" y2="183" stroke="#1a3a5c" stroke-width="1.5"/>
+<text x="80" y="180" font-family="'Fira Code',monospace" font-size="13" fill="#3a3620">5</text>
+<text x="80" y="205" font-family="'Fira Code',monospace" font-size="13" fill="#1a3a5c" font-weight="700">1 ✓</text>
+<!-- Annotation -->
+<text x="160" y="65" font-family="'Fira Code',monospace" font-size="10" fill="#7a8c70">÷2 = 180</text>
+<text x="160" y="91" font-family="'Fira Code',monospace" font-size="10" fill="#7a8c70">÷2 = 90</text>
+<text x="160" y="117" font-family="'Fira Code',monospace" font-size="10" fill="#7a8c70">÷2 = 45</text>
+<text x="160" y="143" font-family="'Fira Code',monospace" font-size="10" fill="#7a8c70">÷3 = 15</text>
+<text x="160" y="169" font-family="'Fira Code',monospace" font-size="10" fill="#7a8c70">÷3 = 5</text>
+<text x="160" y="195" font-family="'Fira Code',monospace" font-size="10" fill="#7a8c70">÷5 = 1</text>
+</svg>
+</div>
+<!-- Result box -->
+<div style="display:flex;flex-direction:column;justify-content:center;gap:0.8rem;min-width:180px;">
+<div style="background:#dce8f5;border-radius:8px;padding:1rem 1.2rem;">
+<div style="font-family:'Fira Code',monospace;font-size:0.7rem;color:#7a8c70;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.4rem;">Result</div>
+<div style="font-family:'Fira Code',monospace;font-size:1rem;color:#1a3a5c;font-weight:600;">360 = 2³ × 3² × 5</div>
+</div>
+<div style="background:#f0f7ed;border-radius:8px;padding:1rem 1.2rem;font-size:0.83rem;color:#2d5a27;line-height:1.7;">
+<strong>Reading the primes:</strong><br>
+Left column = divisors used<br>
+2 appears 3 times → 2³<br>
+3 appears 2 times → 3²<br>
+5 appears 1 time → 5¹
+</div>
+<div style="background:#faf5ec;border:1px solid #e0d0b0;border-radius:8px;padding:0.8rem 1rem;font-size:0.82rem;color:var(--slate);line-height:1.6;">
+<strong>Pro tip:</strong> Always divide by the <em>smallest prime</em> that fits at each step. Start with 2, then 3, then 5, then 7…
+</div>
+</div>
+</div>
+<div class="dc">Both methods give the same result. The repeated division method is more systematic and less prone to errors in exams. The factor tree is more visual and helps beginners see the structure. Practice both, then choose the one you are most comfortable with.</div>
+</div>
+
+<div class="sl">Step-by-Step Worked Example 1 — HCF and LCM</div>
+<div class="we">
+<div class="weh"><span>Worked Example 1.1 — Finding HCF and LCM of 84 and 126</span><span>Full Step-by-Step</span></div>
+<div class="web">
+<div class="weq">Find the HCF and LCM of 84 and 126. Verify your answer using the golden relationship.</div>
+<div class="steps">
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">1</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Prime factorise 84</div>
+  <div class="step-body">Divide 84 by successive primes: 84 ÷ 2 = 42, then 42 ÷ 2 = 21, then 21 ÷ 3 = 7, then 7 ÷ 7 = 1.
+  <div class="math-block">84 = 2 × 2 × 3 × 7 = 2² × 3 × 7</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">2</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Prime factorise 126</div>
+  <div class="step-body">Divide 126 by successive primes: 126 ÷ 2 = 63, then 63 ÷ 3 = 21, then 21 ÷ 3 = 7, then 7 ÷ 7 = 1.
+  <div class="math-block">126 = 2 × 3 × 3 × 7 = 2 × 3² × 7</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">3</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Lay out factors in a comparison table</div>
+  <div class="step-body">
+  <table style="border-collapse:collapse;font-family:'Fira Code',monospace;font-size:0.84rem;margin:0.4rem 0;">
+  <tr style="background:#dce8f5;"><th style="padding:0.4rem 0.8rem;border:1px solid #b8d0e8;text-align:left;">Number</th><th style="padding:0.4rem 0.8rem;border:1px solid #b8d0e8;">Factor of 2</th><th style="padding:0.4rem 0.8rem;border:1px solid #b8d0e8;">Factor of 3</th><th style="padding:0.4rem 0.8rem;border:1px solid #b8d0e8;">Factor of 7</th></tr>
+  <tr><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;font-weight:600;">84</td><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;text-align:center;">2²</td><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;text-align:center;">3¹</td><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;text-align:center;">7¹</td></tr>
+  <tr><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;font-weight:600;">126</td><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;text-align:center;">2¹</td><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;text-align:center;">3²</td><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;text-align:center;">7¹</td></tr>
+  <tr style="background:#f0f7ed;"><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;font-weight:600;color:#2d5a27;">HCF → lowest</td><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;text-align:center;color:#2d5a27;font-weight:700;">2¹</td><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;text-align:center;color:#2d5a27;font-weight:700;">3¹</td><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;text-align:center;color:#2d5a27;font-weight:700;">7¹</td></tr>
+  <tr style="background:#faf5ec;"><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;font-weight:600;color:#7a3200;">LCM → highest</td><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;text-align:center;color:#7a3200;font-weight:700;">2²</td><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;text-align:center;color:#7a3200;font-weight:700;">3²</td><td style="padding:0.4rem 0.8rem;border:1px solid #dde8f5;text-align:center;color:#7a3200;font-weight:700;">7¹</td></tr>
+  </table></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">4</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Calculate HCF</div>
+  <div class="step-body">Multiply the common prime factors at their <strong>lowest</strong> power:
+  <div class="math-block">HCF = 2¹ × 3¹ × 7¹ = 2 × 3 × 7 = 42</div>
+  This means 42 is the largest number that divides exactly into both 84 and 126.</div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">5</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Calculate LCM</div>
+  <div class="step-body">Multiply ALL prime factors at their <strong>highest</strong> power:
+  <div class="math-block">LCM = 2² × 3² × 7¹ = 4 × 9 × 7 = 252</div>
+  This means 252 is the smallest number that 84 and 126 both divide into exactly.</div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">✓</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Verify using the golden relationship</div>
+  <div class="step-body">For two numbers: HCF × LCM = a × b
+  <div class="math-block">42 × 252 = 10,584     and     84 × 126 = 10,584  ✓</div>
+  <div class="answer-box">HCF(84, 126) = 42   |   LCM(84, 126) = 252</div>
+  <div class="tip-box">💡 Always verify with HCF × LCM = a × b. If it does not check out, you have made an error somewhere in steps 1–5.</div></div>
+</div></div>
+</div></div></div>
+
+<div class="sl">Step-by-Step Worked Example 2 — BODMAS with Negative Numbers</div>
+<div class="we">
+<div class="weh"><span>Worked Example 1.2 — Evaluate: [(−3)² − 2³] ÷ (1 − √25) + 4</span><span>Full Step-by-Step</span></div>
+<div class="web">
+<div class="weq">Evaluate: [(−3)² − 2³] ÷ (1 − √25) + 4, showing every step clearly.</div>
+<div class="steps">
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">1</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Step B: Evaluate all brackets and roots first</div>
+  <div class="step-body"><strong>Inner bracket 1:</strong> Evaluate (−3)² and 2³ — these are "Orders" inside the square bracket.
+  <div class="math-block">(−3)² = (−3) × (−3) = +9    (negative × negative = positive)
+2³ = 2 × 2 × 2 = 8</div>
+  So the square bracket becomes: <span class="math">[9 − 8] = [1]</span>
+  <div class="warn-box">⚠ Warning: −3² ≠ (−3)². Without the bracket, −3² = −(3²) = −9. With the bracket, (−3)² = +9. The bracket changes everything.</div>
+  <strong>Inner bracket 2:</strong> Evaluate (1 − √25).
+  <div class="math-block">√25 = 5,  so  (1 − 5) = (−4)</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">2</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Step DM: Division before Addition</div>
+  <div class="step-body">The expression is now: <span class="math">1 ÷ (−4) + 4</span>
+  <div class="math-block">1 ÷ (−4) = −0.25    (positive ÷ negative = negative)</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">3</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Step AS: Final addition</div>
+  <div class="step-body">
+  <div class="math-block">−0.25 + 4 = 3.75</div>
+  <div class="answer-box">Final Answer = 3.75  (or 15/4)</div></div>
+</div></div>
+</div></div></div>
+
+<div class="sl">Common Misconceptions</div>
+<div class="mb"><h4>⚠ Top 4 Mistakes in This Topic</h4>
+<div class="mr"><div class="mw">LCM(12, 18) = 12 × 18 = 216 (just multiply)</div><div class="mo">Use prime factorisation: 12 = 2²×3, 18 = 2×3². LCM = 2²×3² = 36. Multiplying gives 216 ≠ LCM.</div></div>
+<div class="mr"><div class="mw">−3² = 9 (applying square to the negative)</div><div class="mo">Without brackets, −3² = −9. The square only applies to 3. Write (−3)² = 9 when you want to square the negative.</div></div>
+<div class="mr"><div class="mw">8 ÷ 2 × 4 = 1 (doing multiplication before division)</div><div class="mo">Division and multiplication are equal priority — go LEFT to RIGHT: 8 ÷ 2 = 4, then 4 × 4 = 16.</div></div>
+<div class="mr"><div class="mw">HCF uses the highest powers of factors</div><div class="mo">HCF uses lowest powers of COMMON factors. LCM uses highest powers of ALL factors. Swap these and you get wrong answers.</div></div>
+</div>
+
+<div class="sl">Three-Tier Assignment</div>
+<div class="tgrid">
+<div class="tc t1"><div class="tch"><div class="ti">🌱</div><div><div class="tl">Tier 1 · Foundation</div><div class="tnm">Fluency & Recall</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">Express 180 as a product of prime factors in index notation. Use the repeated division method and show every step of division.</span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">Find the HCF and LCM of 36 and 48. Show the prime factorisation of each number. Use a comparison table to identify lowest and highest powers. Verify with HCF × LCM = a × b.</span></div>
+<div class="q"><span class="qn">3.</span><span class="qt">Evaluate each of the following, showing every operation separately: (a) <span class="m">(−5) + (−8) − (−3)</span>, (b) <span class="m">(−4) × (−3) ÷ (−2)</span>, (c) <span class="m">−6 + 15 ÷ (−3)</span>. <span class="qtag tr">Recall</span></span></div>
+<div class="q"><span class="qn">4.</span><span class="qt">Evaluate step by step: <span class="m">3 + 4² × 2 − (8 ÷ 4)</span>. Label which BODMAS step you are applying at each stage.</span></div>
+</div></div>
+<div class="tc t2"><div class="tch"><div class="ti">🔢</div><div><div class="tl">Tier 2 · Proficiency</div><div class="tnm">Apply & Connect</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">Three buses depart from the same stop every 6, 9, and 15 minutes respectively. They all depart together at 07:00. (a) Find the LCM of 6, 9, and 15 using prime factorisation. (b) At what time will all three buses next depart together? Show full working. <span class="qtag ta">Apply</span></span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">Find the smallest positive integer <em>k</em> such that 252k is a perfect square. (Hint: find the prime factorisation of 252, then identify which prime factors need an extra factor to make all powers even.)</span></div>
+<div class="q"><span class="qn">3.</span><span class="qt">The temperature dropped from −2°C to −18°C over 4 equal intervals. (a) What is the temperature change per interval? (b) Starting from −2°C, list the temperature after each interval. (c) At what interval does the temperature first drop below −14°C?</span></div>
+</div></div>
+<div class="tc t3"><div class="tch"><div class="ti">💎</div><div><div class="tl">Tier 3 · Challenge</div><div class="tnm">Reason & Extend</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">Two numbers have HCF = 12 and LCM = 360. One number is 24. (a) Use HCF × LCM = a × b to find the second number. (b) Verify by finding the prime factorisation of both numbers and confirming HCF and LCM. (c) Are there other possible pairs? Explain algebraically. <span class="qtag te">Extend</span></span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">Tiles measuring <em>n</em> cm × <em>n</em> cm exactly cover a floor of 504 cm × 756 cm with no cutting. (a) Explain why <em>n</em> must be a factor of both 504 and 756. (b) Find the largest possible value of <em>n</em>. (c) How many tiles are needed in total? Show all working.</span></div>
+<div class="q"><span class="qn">3.</span><span class="qt">Prove algebraically that the square of any odd integer always leaves a remainder of 1 when divided by 8. (Hint: let the odd integer = 2k + 1 where k is any integer. Expand (2k+1)² and factorise to show divisibility by 8.)</span></div>
+</div></div>
+</div>
+</div>
+<!-- ======== T2: FRACTIONS & DECIMALS ======== -->
+<div class="tp" id="t2">
+<div class="ds dn"></div>
+<div class="th">
+  <div><div class="tn">Topic 02 · Number</div><div class="tt">Fractions, Decimals<br>& Approximation</div>
+  <div class="td">Fractions and decimals are different representations of the same quantities. Fluency in converting between them, performing operations, and rounding correctly is essential for all future mathematics. A key skill is choosing the appropriate level of precision and verifying answers using estimation.</div></div>
+  <div class="sb">MOE N1.4–N1.6</div>
+</div>
+<div class="sl">Learning Objectives</div>
+<div class="objs">
+  <div class="oi"><div class="od"></div><span>Perform all four operations on fractions and mixed numbers</span></div>
+  <div class="oi"><div class="od"></div><span>Convert between fractions, decimals, and percentages</span></div>
+  <div class="oi"><div class="od"></div><span>Round to decimal places and significant figures correctly</span></div>
+  <div class="oi"><div class="od"></div><span>Convert recurring decimals to fractions algebraically</span></div>
+</div>
+<div class="sl">Core Concepts</div>
+<div class="cgrid">
+<div class="cc num"><h4>Adding & Subtracting Fractions</h4>
+<p>You can only add or subtract fractions with the <strong>same denominator</strong>. If denominators differ, find the LCM of the denominators (the LCD — Lowest Common Denominator), convert both fractions, then operate.</p>
+<p style="margin-top:0.6rem;"><strong>Process:</strong> Find LCD → convert each fraction → add/subtract numerators → keep denominator → simplify using HCF.</p>
+<div class="kb">Different denominators → find LCD first, always</div></div>
+<div class="cc num"><h4>Multiplying & Dividing Fractions</h4>
+<p><strong>Multiplying:</strong> Multiply numerators together, multiply denominators together. Simplify by cancelling common factors BEFORE multiplying (cross-cancellation) — this keeps numbers small.</p>
+<p style="margin-top:0.5rem;"><strong>Dividing:</strong> "Keep, Change, Flip" (KCF) — keep the first fraction, change ÷ to ×, flip the second fraction (take its reciprocal), then multiply.</p>
+<div class="kb">Divide: Keep · Change ÷→× · Flip second fraction</div></div>
+<div class="cc num"><h4>Significant Figures (s.f.)</h4>
+<p>Count from the <strong>first non-zero digit</strong> (reading left to right). Rules:</p>
+<ul>
+<li>All non-zero digits are significant</li>
+<li>Zeros between non-zero digits are significant (e.g. 304 → 3 s.f.)</li>
+<li>Trailing zeros after decimal point are significant (e.g. 3.40 → 3 s.f.)</li>
+<li>Leading zeros before the first non-zero digit are NOT significant (e.g. 0.0045 → 2 s.f.)</li>
+</ul>
+<div class="kb">Start counting at first non-zero digit</div></div>
+<div class="cc num"><h4>Converting Recurring Decimals</h4>
+<p>Use the <strong>algebraic method</strong>: let x equal the decimal, then multiply by 10ⁿ (where n = number of recurring digits) to create an equation where subtraction eliminates the recurring part.</p>
+<p style="margin-top:0.5rem;"><em>Example:</em> 0.363636… Let x = 0.36̄, so 100x = 36.36̄, then 99x = 36, so x = 36/99 = 4/11.</p>
+<div class="kb">Multiply to align recurring parts, then subtract</div></div>
+</div>
+
+<div class="sl">Diagram — Rounding: Decimal Places vs Significant Figures</div>
+<div class="dp">
+<div class="dh dhn"><span>Figure 2.1 — Understanding Significant Figures vs Decimal Places</span><span>Number</span></div>
+<div class="db" style="display:flex;justify-content:center;">
+<svg width="620" height="190" viewBox="0 0 620 190" font-family="'Lato',sans-serif">
+<!-- Title -->
+<text x="310" y="18" text-anchor="middle" font-size="11" font-family="'Fira Code',monospace" fill="#7a8c70">Number: 0.006 473</text>
+<!-- Number display -->
+<rect x="30" y="28" width="560" height="55" rx="6" fill="#f0f4ee" stroke="#dce8f5" stroke-width="1.5"/>
+<text x="90" y="62" text-anchor="middle" font-family="'Fira Code',monospace" font-size="22" fill="#9a9a9a">0  .  0  0</text>
+<text x="255" y="62" text-anchor="middle" font-family="'Fira Code',monospace" font-size="22" fill="#1a3a5c" font-weight="700">6  4  7  3</text>
+<!-- Pointer to first sig fig -->
+<line x1="255" y1="83" x2="255" y2="98" stroke="#1a3a5c" stroke-width="1.5"/>
+<text x="255" y="112" text-anchor="middle" font-size="10" fill="#1a3a5c" font-weight="600">1st significant figure</text>
+<!-- DP annotations -->
+<rect x="30" y="125" width="270" height="55" rx="6" fill="#dce8f5"/>
+<text x="165" y="143" text-anchor="middle" font-size="11" fill="#1a3a5c" font-weight="600">DECIMAL PLACES (d.p.)</text>
+<text x="165" y="158" text-anchor="middle" font-size="10" fill="#1a3a5c">Count digits AFTER the decimal point</text>
+<text x="165" y="172" text-anchor="middle" font-size="10" fill="#1a3a5c">3 d.p. → 0.006  |  4 d.p. → 0.0064  |  6 d.p. → 0.006473</text>
+<!-- SF annotations -->
+<rect x="320" y="125" width="270" height="55" rx="6" fill="#f0f7ed" stroke="#d8edcf" stroke-width="1.5"/>
+<text x="455" y="143" text-anchor="middle" font-size="11" fill="#2d5a27" font-weight="600">SIGNIFICANT FIGURES (s.f.)</text>
+<text x="455" y="158" text-anchor="middle" font-size="10" fill="#2d5a27">Count from first NON-ZERO digit</text>
+<text x="455" y="172" text-anchor="middle" font-size="10" fill="#2d5a27">1 s.f. → 0.006  |  2 s.f. → 0.0065  |  3 s.f. → 0.00647</text>
+<!-- Key difference arrow -->
+<text x="310" y="118" text-anchor="middle" font-size="10" fill="#7a8c70" font-style="italic">Key: d.p. counts from decimal point; s.f. counts from first non-zero digit</text>
+</svg>
+</div>
+<div class="dc">This is one of the most commonly confused pairs in Secondary 1 Mathematics. For 0.006473: to 3 d.p. gives 0.006 (third decimal place is 6, digit after is 4 so round down); to 3 s.f. gives 0.00647 (the 6, 4, 7 are the first three significant figures — the zeros are not significant).</div>
+</div>
+
+<div class="sl">Step-by-Step Worked Example — Operations on Mixed Numbers</div>
+<div class="we">
+<div class="weh"><span>Worked Example 2.1 — Evaluate: 3⅓ ÷ 1¾ − 1½ × ⅔</span><span>Full Step-by-Step</span></div>
+<div class="web">
+<div class="weq">Evaluate 3⅓ ÷ 1¾ − 1½ × ⅔, giving your answer as a fraction in its simplest form.</div>
+<div class="steps">
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">1</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Convert all mixed numbers to improper fractions</div>
+  <div class="step-body">To convert: (whole number × denominator + numerator) ÷ denominator
+  <div class="math-block">3⅓ = (3×3 + 1)/3 = 10/3
+1¾ = (1×4 + 3)/4 = 7/4
+1½ = (1×2 + 1)/2 = 3/2
+⅔ stays as ⅔</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">2</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Apply BODMAS — Division and Multiplication have equal priority (L→R)</div>
+  <div class="step-body">The expression is: <span class="math">10/3 ÷ 7/4 − 3/2 × 2/3</span><br>
+  Work left to right for the × and ÷ parts. Both must be done before the subtraction.
+  <div class="tip-box">💡 There is no bracket here, so × and ÷ are evaluated before −. We tackle them left to right.</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">3</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Perform the division: 10/3 ÷ 7/4</div>
+  <div class="step-body">Apply KCF: Keep 10/3, Change ÷ to ×, Flip 7/4 to 4/7:
+  <div class="math-block">10/3 ÷ 7/4 = 10/3 × 4/7 = (10×4)/(3×7) = 40/21</div>
+  Check: can we cross-cancel? 10 and 7 share no factors; 4 and 3 share no factors. So 40/21 is already in simplest form.</div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">4</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Perform the multiplication: 3/2 × 2/3</div>
+  <div class="step-body">Cross-cancel first: 3 in numerator and 3 in denominator cancel; 2 in numerator and 2 in denominator cancel:
+  <div class="math-block">3/2 × 2/3 = (3÷3)/(2÷2) × (2÷2)/(3÷3) = 1/1 × 1/1 = 1</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">5</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Final subtraction: 40/21 − 1</div>
+  <div class="step-body">Convert 1 to 21/21 to have a common denominator:
+  <div class="math-block">40/21 − 21/21 = 19/21</div>
+  19 and 21 share no common factors (19 is prime), so this is already in simplest form.
+  <div class="answer-box">Final Answer = 19/21</div></div>
+</div></div>
+</div></div></div>
+
+<div class="sl">Step-by-Step Worked Example — Converting Recurring Decimal</div>
+<div class="we">
+<div class="weh"><span>Worked Example 2.2 — Convert 0.285714285714… to a fraction</span><span>Algebraic Method</span></div>
+<div class="web">
+<div class="weq">Convert the recurring decimal 0.2̄8̄5̄7̄1̄4̄ (0.285714285714…) to a fraction in its simplest form.</div>
+<div class="steps">
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">1</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Identify the recurring block length</div>
+  <div class="step-body">The pattern 285714 repeats — this has <strong>6 digits</strong>. So we multiply by 10⁶ = 1,000,000.
+  <div class="math-block">Let x = 0.285714285714…</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">2</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Multiply to align the recurring parts</div>
+  <div class="step-body">
+  <div class="math-block">1,000,000x = 285714.285714285714…</div>
+  Now both x and 1,000,000x have the same decimal tail (285714…).</div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">3</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Subtract to eliminate the recurring part</div>
+  <div class="step-body">
+  <div class="math-block">1,000,000x − x = 285714.285714… − 0.285714…
+999,999x = 285714</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">4</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Solve for x and simplify</div>
+  <div class="step-body">
+  <div class="math-block">x = 285714 / 999999</div>
+  Simplify: HCF(285714, 999999) = 142857. Divide both by 142857:
+  <div class="math-block">x = 285714 ÷ 142857 / 999999 ÷ 142857 = 2/7</div>
+  <div class="answer-box">0.285714285714… = 2/7</div>
+  <div class="tip-box">💡 Verify: 2 ÷ 7 = 0.285714285714… ✓ Always verify by dividing your fraction on a calculator.</div></div>
+</div></div>
+</div></div></div>
+
+<div class="sl">Common Misconceptions</div>
+<div class="mb"><h4>⚠ Top Mistakes in This Topic</h4>
+<div class="mr"><div class="mw">1/2 + 1/3 = 2/5 (add tops and bottoms)</div><div class="mo">Find LCD = 6: 3/6 + 2/6 = 5/6. NEVER add denominators. The denominator represents the "size of the pieces" — it cannot be added.</div></div>
+<div class="mr"><div class="mw">3.456 rounded to 2 s.f. = 3.4 (confusing with 1 d.p.)</div><div class="mo">2 s.f. counts two significant figures: 3 and 4. The next digit is 5, so round up the 4 to 5: answer is 3.5 (not 3.4).</div></div>
+<div class="mr"><div class="mw">To divide fractions: divide numerators and divide denominators</div><div class="mo">Division of fractions uses KCF (Keep Change Flip). a/b ÷ c/d = a/b × d/c. Dividing numerators and denominators separately does NOT work in general.</div></div>
+</div>
+
+<div class="sl">Three-Tier Assignment</div>
+<div class="tgrid">
+<div class="tc t1"><div class="tch"><div class="ti">🌱</div><div><div class="tl">Tier 1 · Foundation</div><div class="tnm">Fluency & Recall</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">Calculate each, showing full working including finding the LCD: (a) <span class="m">3/8 + 5/6</span>, (b) <span class="m">2½ − ¾</span>, (c) <span class="m">1⅓ × 2¼</span>, (d) <span class="m">3½ ÷ 1¾</span>.</span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">Round 0.008 563 to: (a) 2 d.p., (b) 3 d.p., (c) 1 s.f., (d) 2 s.f., (e) 3 s.f. For each, state which digit you are rounding and what the deciding digit is. <span class="qtag tr">Recall</span></span></div>
+<div class="q"><span class="qn">3.</span><span class="qt">Convert each to a fraction in its simplest form using the algebraic method: (a) 0.333…, (b) 0.454545…, (c) 0.1666…</span></div>
+</div></div>
+<div class="tc t2"><div class="tch"><div class="ti">🔢</div><div><div class="tl">Tier 2 · Proficiency</div><div class="tnm">Apply & Connect</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">A recipe requires 2¼ cups of flour per 12 cookies. (a) How many cups per cookie? (b) How many cups for 28 cookies? Give your answer as a mixed number. (c) If a bag contains 5 cups, how many complete batches of 12 cookies can be made? <span class="qtag ta">Apply</span></span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">Estimate <span class="m">√(49.2 + 15.8²) ÷ 0.498</span> to 1 s.f. Show each number rounded to 1 s.f., then calculate. Compare with the exact calculator answer and find the percentage error.</span></div>
+<div class="q"><span class="qn">3.</span><span class="qt">A measurement p = 3.14 (correct to 3 s.f.) and q = 1.8 (correct to 2 s.f.). Find the range of possible values for p and q. Hence find the maximum and minimum possible values of p ÷ q, giving answers to 3 s.f.</span></div>
+</div></div>
+<div class="tc t3"><div class="tch"><div class="ti">💎</div><div><div class="tl">Tier 3 · Challenge</div><div class="tnm">Reason & Extend</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">A student claims: "Every fraction a/b (where a and b are integers and b ≠ 0) produces either a terminating decimal or a recurring decimal." (a) Prove why this must be true using the concept of long division remainders. (b) Explain what determines whether the decimal terminates or recurs. (c) Which fractions with denominators from 1 to 20 produce terminating decimals? Identify the pattern. <span class="qtag te">Extend</span></span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">Without a calculator, arrange these in ascending order and explain your reasoning at each step: <span class="m">7/11,  0.636̄,  √(36/81),  63.6%,  0.6363</span>. Convert all to the same form to compare, and justify why the form you chose makes comparison easiest.</span></div>
+</div></div>
+</div>
+</div>
+<!-- ======== T3: RATIO, RATE & % ======== -->
+<div class="tp" id="t3">
+<div class="ds dn"></div>
+<div class="th">
+  <div><div class="tn">Topic 03 · Number</div><div class="tt">Ratio, Rate, Speed<br>& Percentage</div>
+  <div class="td">Proportional reasoning is one of the most practical areas of mathematics. Ratios describe relative quantities; rates connect different units (like speed = distance per time); percentages express proportions out of 100. Together, these form the mathematical toolkit for solving problems in finance, science, engineering, and everyday life.</div></div>
+  <div class="sb">MOE N2.1–N2.4</div>
+</div>
+<div class="sl">Learning Objectives</div>
+<div class="objs">
+  <div class="oi"><div class="od"></div><span>Divide quantities in 2-part and 3-part ratios</span></div>
+  <div class="oi"><div class="od"></div><span>Solve speed–distance–time problems including average speed</span></div>
+  <div class="oi"><div class="od"></div><span>Calculate percentage increase, decrease, and reverse percentage</span></div>
+  <div class="oi"><div class="od"></div><span>Apply map scales to find actual distances and areas</span></div>
+</div>
+<div class="sl">Core Concepts</div>
+<div class="cgrid">
+<div class="cc num"><h4>Dividing in a Ratio</h4>
+<p>To divide an amount in ratio a : b : c, find the total parts (a+b+c), then each share = (own part ÷ total parts) × whole amount.</p>
+<p style="margin-top:0.6rem;"><strong>Equivalent ratios:</strong> To compare or combine ratios, convert to equivalent ratios with a common value for the shared quantity.</p>
+<div class="kb">Share = (own part / total parts) × Total</div></div>
+<div class="cc num"><h4>Speed, Distance, Time</h4>
+<p>The SDT triangle: cover the quantity you want, and the remaining two show the operation.</p>
+<p style="margin-top:0.5rem;"><strong>Critical trap — Average speed:</strong> Average speed ≠ arithmetic mean of two speeds. ALWAYS use: Average speed = <em>total distance</em> ÷ <em>total time</em>. The arithmetic mean only works if equal distances (not equal times) are travelled at each speed.</p>
+<div class="kb">Speed = D/T · Distance = S×T · Time = D/S</div></div>
+<div class="cc num"><h4>Percentage Change & Reverse %</h4>
+<p><strong>% change</strong> = (change ÷ original) × 100%</p>
+<p style="margin-top:0.4rem;"><strong>Multiplier method:</strong> 20% increase → multiply by 1.20. 15% decrease → multiply by 0.85. Chain: two successive changes = multiply the multipliers.</p>
+<p style="margin-top:0.4rem;"><strong>Reverse %:</strong> Given the new value after a % change, divide by the multiplier to find the original. A 20% increase means new = 1.2 × original, so original = new ÷ 1.2.</p>
+<div class="kb">Reverse %: Original = New ÷ multiplier</div></div>
+<div class="cc num"><h4>Map Scale & Scale Drawing</h4>
+<p>A scale of 1 : n means 1 unit on the map = n units in reality. For distance: multiply map measurement by n to get real distance.</p>
+<p style="margin-top:0.5rem;"><strong>Area scale:</strong> If linear scale is 1:n, then area scale is 1:n². A map area of 4 cm² at 1:50,000 represents 4 × (50,000)² cm² = 10,000 m² in reality.</p>
+<div class="kb">Linear scale 1:n → Area scale 1:n²</div></div>
+</div>
+
+<div class="sl">Diagram — The SDT Triangle & Average Speed Trap</div>
+<div class="dp">
+<div class="dh dhn"><span>Figure 3.1 — Speed-Distance-Time Triangle and the Average Speed Misconception</span><span>Number</span></div>
+<div class="db" style="display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;align-items:flex-start;">
+<!-- SDT triangle -->
+<div style="text-align:center;">
+<svg width="200" height="185" viewBox="0 0 200 185">
+<polygon points="100,15 10,160 190,160" fill="#dce8f5" stroke="#1a3a5c" stroke-width="2"/>
+<line x1="100" y1="15" x2="100" y2="160" stroke="#1a3a5c" stroke-width="1.5" stroke-dasharray="4,3"/>
+<!-- D at top -->
+<circle cx="100" cy="65" r="28" fill="#1a3a5c"/>
+<text x="100" y="72" text-anchor="middle" font-size="18" fill="white" font-weight="700" font-family="'Libre Baskerville',serif">D</text>
+<!-- S bottom left -->
+<circle cx="48" cy="140" r="28" fill="#4a90d9"/>
+<text x="48" y="147" text-anchor="middle" font-size="18" fill="white" font-weight="700" font-family="'Libre Baskerville',serif">S</text>
+<!-- T bottom right -->
+<circle cx="152" cy="140" r="28" fill="#4a90d9"/>
+<text x="152" y="147" text-anchor="middle" font-size="18" fill="white" font-weight="700" font-family="'Libre Baskerville',serif">T</text>
+<!-- dividing line between S and T -->
+<line x1="80" y1="160" x2="120" y2="160" stroke="#1a3a5c" stroke-width="2"/>
+<!-- Labels -->
+<text x="100" y="178" text-anchor="middle" font-size="9.5" fill="#7a8c70" font-family="'Fira Code',monospace">Cover what you want to find</text>
+</svg>
+<div style="font-size:0.8rem;color:#3a3620;line-height:1.7;max-width:180px;margin-top:0.4rem;">
+Cover <strong>D</strong> → S × T<br>
+Cover <strong>S</strong> → D ÷ T<br>
+Cover <strong>T</strong> → D ÷ S
+</div>
+</div>
+<!-- Average speed comparison -->
+<div style="min-width:320px;">
+<svg width="340" height="185" viewBox="0 0 340 185" font-family="'Lato',sans-serif" font-size="12">
+<text x="170" y="16" text-anchor="middle" font-size="11" font-family="'Fira Code',monospace" fill="#7a8c70" letter-spacing="0.08em">AVERAGE SPEED TRAP</text>
+<!-- Scenario -->
+<rect x="5" y="22" width="330" height="40" rx="5" fill="#f0f4ee"/>
+<text x="170" y="38" text-anchor="middle" font-size="10" fill="#2d5a27" font-weight="600">Journey: 120 km at 60 km/h, return 120 km at 40 km/h</text>
+<text x="170" y="53" text-anchor="middle" font-size="10" fill="#2d5a27">What is the average speed for the whole journey?</text>
+<!-- Wrong method -->
+<rect x="5" y="72" width="155" height="100" rx="5" fill="#fee"/>
+<text x="82" y="90" text-anchor="middle" font-size="10" font-weight="600" fill="#9a2020">✗ WRONG METHOD</text>
+<text x="82" y="105" text-anchor="middle" font-size="9.5" fill="#9a2020">Average = (60+40)/2</text>
+<text x="82" y="120" text-anchor="middle" font-size="9.5" fill="#9a2020">= 50 km/h</text>
+<text x="82" y="140" text-anchor="middle" font-size="9" fill="#9a2020" font-style="italic">This only works if</text>
+<text x="82" y="153" text-anchor="middle" font-size="9" fill="#9a2020" font-style="italic">equal TIME at each speed</text>
+<text x="82" y="166" text-anchor="middle" font-size="9" fill="#9a2020" font-style="italic">(not the case here)</text>
+<!-- Correct method -->
+<rect x="175" y="72" width="160" height="100" rx="5" fill="#efe"/>
+<text x="255" y="90" text-anchor="middle" font-size="10" font-weight="600" fill="#1a6a3a">✓ CORRECT METHOD</text>
+<text x="255" y="106" text-anchor="middle" font-size="9.5" fill="#1a6a3a">T₁ = 120/60 = 2 h</text>
+<text x="255" y="121" text-anchor="middle" font-size="9.5" fill="#1a6a3a">T₂ = 120/40 = 3 h</text>
+<text x="255" y="136" text-anchor="middle" font-size="9.5" fill="#1a6a3a">Avg = 240/(2+3)</text>
+<text x="255" y="151" text-anchor="middle" font-size="10" fill="#1a6a3a" font-weight="700">= 48 km/h</text>
+<text x="255" y="166" text-anchor="middle" font-size="9" fill="#1a6a3a" font-style="italic">Total D ÷ Total T</text>
+</svg>
+</div>
+</div>
+<div class="dc">The average speed trap catches students who average the two speeds arithmetically (50 km/h). The correct answer is 48 km/h because more time is spent at the slower 40 km/h speed. Average speed must always be calculated as total distance ÷ total time — no exceptions.</div>
+</div>
+
+<div class="sl">Step-by-Step Worked Example — Complex Ratio & Percentage</div>
+<div class="we">
+<div class="weh"><span>Worked Example 3.1 — Ratio Change Problem</span><span>Full Step-by-Step</span></div>
+<div class="web">
+<div class="weq">The ratio of boys to girls in a class is 3 : 5. After 6 boys join the class, the ratio becomes 3 : 4. How many students were in the class originally?</div>
+<div class="steps">
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">1</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Define a variable for the original quantities</div>
+  <div class="step-body">Let the original number of boys = 3k and girls = 5k (using the ratio 3:5 directly). The letter k is the "multiplier" for the ratio.
+  <div class="tip-box">💡 Always use k (or n) as the ratio multiplier when both quantities are unknown. This avoids having two unknowns.</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">2</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Express the new situation after 6 boys join</div>
+  <div class="step-body">After 6 boys join: new boys = 3k + 6. Girls remain unchanged = 5k.
+  <div class="math-block">New ratio of boys : girls = (3k + 6) : 5k = 3 : 4</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">3</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Form and solve the equation</div>
+  <div class="step-body">If (3k + 6) : 5k = 3 : 4, then cross-multiplying:
+  <div class="math-block">4(3k + 6) = 3(5k)
+12k + 24 = 15k
+24 = 15k − 12k
+24 = 3k
+k = 8</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">4</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Find the original class size</div>
+  <div class="step-body">Original boys = 3 × 8 = 24. Original girls = 5 × 8 = 40.
+  <div class="math-block">Original total = 24 + 40 = 64 students</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">✓</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Verify</div>
+  <div class="step-body">After 6 boys join: boys = 24 + 6 = 30, girls = 40.
+  <div class="math-block">Check ratio: 30 : 40 = 3 : 4  ✓</div>
+  <div class="answer-box">Original class size = 64 students</div></div>
+</div></div>
+</div></div></div>
+
+<div class="sl">Step-by-Step Worked Example — Reverse Percentage</div>
+<div class="we">
+<div class="weh"><span>Worked Example 3.2 — A shopkeeper marks up 40% then gives 15% discount. Find actual % profit.</span><span>Multiplier Method</span></div>
+<div class="web">
+<div class="weq">A shopkeeper buys a watch for $C and marks it up by 40%. He then gives a 15% discount off the marked price. Find the actual percentage profit or loss as a percentage of the cost price.</div>
+<div class="steps">
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">1</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Express each change as a multiplier</div>
+  <div class="step-body">40% mark-up → selling price = 1.40 × cost price.  15% discount → selling price after discount = 0.85 × marked price.
+  <div class="tip-box">💡 Multiplier method avoids messy fractions. 40% increase = ×1.40; 15% decrease = ×0.85.</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">2</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Find the final selling price in terms of cost</div>
+  <div class="step-body">Chain the multipliers:
+  <div class="math-block">Final price = C × 1.40 × 0.85 = C × 1.19</div>
+  So the final price is 1.19C.</div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snnum">3</div><div class="step-line lnum"></div></div>
+  <div class="step-right"><div class="step-label lbnum">Calculate actual % profit</div>
+  <div class="step-body">Final price = 1.19C means the shopkeeper received 119% of cost price, so profit = 19% of C.
+  <div class="math-block">Actual % profit = (1.19C − C)/C × 100% = 0.19 × 100% = 19%</div>
+  <div class="answer-box">Actual profit = 19%</div>
+  <div class="warn-box">⚠ Common error: (40% − 15%) = 25% profit. WRONG — the 15% discount is applied to the MARKED price (1.4C), not the cost price. These are NOT the same base, so you CANNOT simply subtract the percentages.</div></div>
+</div></div>
+</div></div></div>
+
+<div class="sl">Common Misconceptions</div>
+<div class="mb"><h4>⚠ Top Mistakes in This Topic</h4>
+<div class="mr"><div class="mw">Average speed = (speed 1 + speed 2) ÷ 2</div><div class="mo">Average speed = total distance ÷ total time. The arithmetic mean only works if equal time is spent at each speed, which is rarely given.</div></div>
+<div class="mr"><div class="mw">20% discount then 20% mark-up = back to original price</div><div class="mo">0.80 × 1.20 = 0.96 → net 4% loss. Percentages applied sequentially use different bases, so they do NOT cancel out.</div></div>
+<div class="mr"><div class="mw">To find original price after 20% discount: add 20% to sale price</div><div class="mo">If new = 0.80 × original, then original = new ÷ 0.80. Adding 20% to the sale price gives 1.20 × 0.80 × original = 0.96 × original — still 4% short.</div></div>
+</div>
+
+<div class="sl">Three-Tier Assignment</div>
+<div class="tgrid">
+<div class="tc t1"><div class="tch"><div class="ti">🌱</div><div><div class="tl">Tier 1 · Foundation</div><div class="tnm">Fluency & Recall</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">Share $840 among Ali, Ben, and Cora in the ratio 2 : 3 : 5. Show the number of parts, the value of each part, and the final share for each person.</span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">A car travels 280 km in 3.5 hours. (a) Find the average speed. (b) How long would it take to travel 400 km at the same speed? (c) How far would it travel in 2 h 15 min? Show the SDT triangle for each part. <span class="qtag tr">Recall</span></span></div>
+<div class="q"><span class="qn">3.</span><span class="qt">A jacket costs $64 after a 20% discount. (a) What multiplier represents a 20% decrease? (b) Write an equation and solve to find the original price. (c) Verify your answer by finding 20% of the original and subtracting.</span></div>
+</div></div>
+<div class="tc t2"><div class="tch"><div class="ti">🔢</div><div><div class="tl">Tier 2 · Proficiency</div><div class="tnm">Apply & Connect</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">Train A leaves City X at 08:00 travelling at 80 km/h toward City Y (320 km away). Train B leaves City Y at 09:00 travelling toward City X at 100 km/h. (a) How far has Train A travelled when Train B departs? (b) At what time do they meet? (c) How far from City X is the meeting point? Show full working. <span class="qtag ta">Apply</span></span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">A map has scale 1 : 25,000. (a) Two towns are 8.4 cm apart on the map — find the actual distance in km. (b) A park appears as a rectangle 3 cm × 5 cm on the map — find its actual area in hectares (1 ha = 10,000 m²). Remember to use the area scale.</span></div>
+<div class="q"><span class="qn">3.</span><span class="qt">A mixture of water and syrup is in the ratio 4 : 1 by volume. The total volume is 25 litres. (a) Find the volume of syrup. (b) How much syrup must be added to make the ratio 3 : 2? Show full algebraic working.</span></div>
+</div></div>
+<div class="tc t3"><div class="tch"><div class="ti">💎</div><div><div class="tl">Tier 3 · Challenge</div><div class="tnm">Reason & Extend</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">Ali drives from Town A to Town B at speed v km/h. He returns at (v + 20) km/h. His average speed for the whole journey is 48 km/h. (a) Set up an equation using the formula Average speed = 2ab/(a+b) for two equal distances at speeds a and b. (b) Solve for v. (c) Verify by checking both legs give the correct total time for a chosen distance. <span class="qtag te">Extend</span></span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">A shopkeeper made a 25% profit on an item. If he had bought it for 10% less and sold it for $5 more, his profit percentage would have doubled. Find the original cost price and selling price. Set up two equations and solve simultaneously.</span></div>
+</div></div>
+</div>
+</div>
+<!-- ======== T4: ALGEBRA ======== -->
+<div class="tp" id="t4">
+<div class="ds da"></div>
+<div class="th">
+  <div><div class="tn">Topic 04 · Algebra</div><div class="tt">Algebraic Manipulation<br>& Linear Equations</div>
+  <div class="td">Algebra is the language of generalised mathematics. Instead of working with specific numbers, we use letters to represent unknown or variable quantities. Mastering algebraic manipulation — expanding, simplifying, factorising, and solving equations — unlocks the ability to model and solve any class of problem systematically.</div></div>
+  <div class="sb">MOE A1.1–A1.4</div>
+</div>
+<div class="sl">Learning Objectives</div>
+<div class="objs">
+  <div class="oi"><div class="od"></div><span>Expand single and double brackets, simplify like terms</span></div>
+  <div class="oi"><div class="od"></div><span>Factorise by identifying and extracting the HCF</span></div>
+  <div class="oi"><div class="od"></div><span>Solve linear equations including fractional and word problems</span></div>
+  <div class="oi"><div class="od"></div><span>Solve linear inequalities and represent on a number line</span></div>
+</div>
+<div class="sl">Core Concepts</div>
+<div class="cgrid">
+<div class="cc alg"><h4>Expanding Brackets</h4>
+<p>Multiply every term inside the bracket by the term outside. <strong>Sign rules are critical</strong>: a negative outside changes ALL signs inside.</p>
+<p style="margin-top:0.5rem;">a(b + c) = ab + ac<br>−a(b + c) = −ab − ac<br>−a(b − c) = −ab + ac ← most common error!</p>
+<p style="margin-top:0.5rem;">For double brackets: use FOIL (First, Outer, Inner, Last) or the grid method. Then collect like terms.</p>
+<div class="kb">−a(b − c) = −ab + ac (sign of c flips twice)</div></div>
+<div class="cc alg"><h4>Factorisation by HCF</h4>
+<p>Factorisation is the reverse of expansion. Find the <strong>HCF of all terms</strong> (including variables), place it outside the bracket, and divide each term by it for the contents.</p>
+<p style="margin-top:0.5rem;"><strong>Check:</strong> Always expand your answer to verify it equals the original expression. If it doesn't, you factorised incorrectly.</p>
+<p style="margin-top:0.5rem;"><em>Example:</em> 6x²y − 9xy² = 3xy(2x − 3y). Check: 3xy × 2x = 6x²y ✓, 3xy × (−3y) = −9xy² ✓</p>
+<div class="kb">Factorise: find HCF → divide each term → verify by expanding</div></div>
+<div class="cc alg"><h4>Solving Linear Equations</h4>
+<p><strong>Golden rule:</strong> Whatever you do to one side, do to the other. Keep the equation balanced.</p>
+<p style="margin-top:0.5rem;"><strong>Systematic process:</strong></p>
+<ul>
+<li>Expand all brackets first</li>
+<li>Multiply through by LCM to clear fractions</li>
+<li>Collect x-terms on one side, constants on the other</li>
+<li>Divide both sides by the coefficient of x</li>
+<li>Always substitute back to verify</li>
+</ul>
+<div class="kb">Clear fractions first → expand → collect → divide → verify</div></div>
+<div class="cc alg"><h4>Inequalities — The Sign Reversal Rule</h4>
+<p>Inequalities are solved like equations with ONE critical exception: when you <strong>multiply or divide both sides by a negative number</strong>, the inequality sign reverses direction.</p>
+<p style="margin-top:0.5rem;">−2x &gt; 6 → divide by −2: x &lt; −3 (sign reverses)</p>
+<p style="margin-top:0.5rem;">Represent the solution on a number line: closed circle (●) for ≤ or ≥; open circle (○) for &lt; or &gt;.</p>
+<div class="kb">Divide/multiply by negative → REVERSE the inequality sign</div></div>
+</div>
+
+<div class="sl">Diagram — Number Line Representation of Inequalities</div>
+<div class="dp">
+<div class="dh dha"><span>Figure 4.1 — Representing Inequalities on Number Lines</span><span>Algebra</span></div>
+<div class="db" style="display:flex;justify-content:center;flex-direction:column;gap:1.5rem;">
+<svg width="580" height="165" viewBox="0 0 580 165" font-family="'Lato',sans-serif">
+<!-- Row 1: x > 2 -->
+<text x="10" y="22" font-size="11" font-family="'Fira Code',monospace" fill="#2d5a27" font-weight="600">x > 2</text>
+<line x1="80" y1="18" x2="540" y2="18" stroke="#2d5a27" stroke-width="2"/>
+<line x1="540" y1="12" x2="540" y2="24" stroke="#2d5a27" stroke-width="2"/>
+<circle cx="220" cy="18" r="6" fill="white" stroke="#2d5a27" stroke-width="2"/>
+<line x1="226" y1="18" x2="540" y2="18" stroke="#2d5a27" stroke-width="3"/>
+<polygon points="534,13 540,18 534,23" fill="#2d5a27"/>
+<!-- Ticks -->
+<text x="80" y="34" text-anchor="middle" font-size="9.5" fill="#7a8c70">-2</text><line x1="80" y1="22" x2="80" y2="14" stroke="#7a8c70" stroke-width="1"/>
+<text x="150" y="34" text-anchor="middle" font-size="9.5" fill="#7a8c70">0</text><line x1="150" y1="22" x2="150" y2="14" stroke="#7a8c70" stroke-width="1"/>
+<text x="220" y="34" text-anchor="middle" font-size="9.5" fill="#7a8c70">2</text><line x1="220" y1="22" x2="220" y2="14" stroke="#7a8c70" stroke-width="1"/>
+<text x="290" y="34" text-anchor="middle" font-size="9.5" fill="#7a8c70">4</text><line x1="290" y1="22" x2="290" y2="14" stroke="#7a8c70" stroke-width="1"/>
+<text x="360" y="34" text-anchor="middle" font-size="9.5" fill="#7a8c70">6</text><line x1="360" y1="22" x2="360" y2="14" stroke="#7a8c70" stroke-width="1"/>
+<text x="430" y="34" text-anchor="middle" font-size="9.5" fill="#7a8c70">8</text><line x1="430" y1="22" x2="430" y2="14" stroke="#7a8c70" stroke-width="1"/>
+<text x="450" y="22" font-size="9" fill="#2d5a27" font-style="italic">Open circle: 2 NOT included</text>
+
+<!-- Row 2: x ≤ -1 -->
+<text x="10" y="75" font-size="11" font-family="'Fira Code',monospace" fill="#1a3a5c" font-weight="600">x ≤ -1</text>
+<line x1="80" y1="71" x2="540" y2="71" stroke="#1a3a5c" stroke-width="2"/>
+<circle cx="150" cy="71" r="6" fill="#1a3a5c" stroke="#1a3a5c" stroke-width="2"/>
+<line x1="80" y1="71" x2="150" y2="71" stroke="#1a3a5c" stroke-width="3"/>
+<polygon points="86,66 80,71 86,76" fill="#1a3a5c"/>
+<text x="150" y="87" text-anchor="middle" font-size="9.5" fill="#7a8c70">-1</text><line x1="150" y1="75" x2="150" y2="67" stroke="#7a8c70" stroke-width="1"/>
+<text x="80" y="87" text-anchor="middle" font-size="9.5" fill="#7a8c70">-3</text>
+<text x="220" y="87" text-anchor="middle" font-size="9.5" fill="#7a8c70">1</text>
+<text x="450" y="71" font-size="9" fill="#1a3a5c" font-style="italic">Filled circle: −1 IS included (≤)</text>
+
+<!-- Row 3: -3 < x ≤ 4 -->
+<text x="10" y="128" font-size="11" font-family="'Fira Code',monospace" fill="#7a3200" font-weight="600">-3 &lt; x ≤ 4</text>
+<line x1="80" y1="124" x2="540" y2="124" stroke="#7a3200" stroke-width="2"/>
+<circle cx="115" cy="124" r="6" fill="white" stroke="#7a3200" stroke-width="2"/>
+<circle cx="325" cy="124" r="6" fill="#7a3200" stroke="#7a3200" stroke-width="2"/>
+<line x1="121" y1="124" x2="325" y2="124" stroke="#7a3200" stroke-width="3"/>
+<text x="115" y="140" text-anchor="middle" font-size="9.5" fill="#7a8c70">-3</text>
+<text x="185" y="140" text-anchor="middle" font-size="9.5" fill="#7a8c70">-1</text>
+<text x="255" y="140" text-anchor="middle" font-size="9.5" fill="#7a8c70">1</text>
+<text x="325" y="140" text-anchor="middle" font-size="9.5" fill="#7a8c70">4</text>
+<text x="395" y="140" text-anchor="middle" font-size="9.5" fill="#7a8c70">6</text>
+<text x="420" y="124" font-size="9" fill="#7a3200" font-style="italic">Open at −3, closed at 4</text>
+</svg>
+</div>
+<div class="dc">The open/closed circle rule is essential for correct inequality representation. Open circle (○) means the endpoint is excluded (strict inequality &lt; or &gt;). Filled circle (●) means the endpoint is included (≤ or ≥). Compound inequalities like −3 &lt; x ≤ 4 have one open and one closed end.</div>
+</div>
+
+<div class="sl">Step-by-Step Worked Example — Solving a Fractional Linear Equation</div>
+<div class="we">
+<div class="weh"><span>Worked Example 4.1 — Solve: (2x+1)/3 − (x−2)/4 = 2</span><span>Full Step-by-Step</span></div>
+<div class="web">
+<div class="weq">Solve the equation (2x + 1)/3 − (x − 2)/4 = 2, showing every algebraic step.</div>
+<div class="steps">
+<div class="step">
+  <div class="step-left"><div class="step-circle snalg">1</div><div class="step-line lalg"></div></div>
+  <div class="step-right"><div class="step-label lbalg">Find the LCM of all denominators</div>
+  <div class="step-body">The denominators are 3, 4, and 1. LCM(3, 4) = 12. Multiply every term in the equation by 12 to clear all fractions.
+  <div class="tip-box">💡 Always clear fractions first — it prevents errors from operating on fractions mid-solution.</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snalg">2</div><div class="step-line lalg"></div></div>
+  <div class="step-right"><div class="step-label lbalg">Multiply every term by 12</div>
+  <div class="step-body">
+  <div class="math-block">12 × (2x+1)/3  −  12 × (x−2)/4  =  12 × 2
+4(2x + 1)  −  3(x − 2)  =  24</div>
+  Note: 12/3 = 4 and 12/4 = 3.</div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snalg">3</div><div class="step-line lalg"></div></div>
+  <div class="step-right"><div class="step-label lbalg">Expand both brackets carefully</div>
+  <div class="step-body">
+  <div class="math-block">4(2x + 1) = 8x + 4
+−3(x − 2) = −3x + 6   ← sign of −2 becomes +6</div>
+  So: <span class="math">8x + 4 − 3x + 6 = 24</span>
+  <div class="warn-box">⚠ The most common error here: −3(x − 2) is often written as −3x − 6. Remember: −3 × (−2) = +6, not −6.</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snalg">4</div><div class="step-line lalg"></div></div>
+  <div class="step-right"><div class="step-label lbalg">Collect like terms</div>
+  <div class="step-body">
+  <div class="math-block">8x − 3x + 4 + 6 = 24
+5x + 10 = 24
+5x = 14
+x = 14/5 = 2.8</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snalg">✓</div><div class="step-line lalg"></div></div>
+  <div class="step-right"><div class="step-label lbalg">Verify by substituting x = 2.8 back</div>
+  <div class="step-body">
+  <div class="math-block">LHS = (2×2.8+1)/3 − (2.8−2)/4 = (6.6)/3 − (0.8)/4 = 2.2 − 0.2 = 2.0 = RHS ✓</div>
+  <div class="answer-box">x = 14/5 = 2.8</div></div>
+</div></div>
+</div></div></div>
+
+<div class="sl">Step-by-Step Worked Example — Forming Equations from Word Problems</div>
+<div class="we">
+<div class="weh"><span>Worked Example 4.2 — Rectangle Dimensions from Perimeter</span><span>Forming & Solving</span></div>
+<div class="web">
+<div class="weq">A rectangle has perimeter 58 cm. Its length is 7 cm more than twice its width. Find the area of the rectangle.</div>
+<div class="steps">
+<div class="step">
+  <div class="step-left"><div class="step-circle snalg">1</div><div class="step-line lalg"></div></div>
+  <div class="step-right"><div class="step-label lbalg">Define variables from the word problem</div>
+  <div class="step-body">Let width = w cm. Then length = (2w + 7) cm, based on "length is 7 more than twice the width."</div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snalg">2</div><div class="step-line lalg"></div></div>
+  <div class="step-right"><div class="step-label lbalg">Form an equation using the perimeter formula</div>
+  <div class="step-body">Perimeter = 2 × (length + width) = 58
+  <div class="math-block">2(w + 2w + 7) = 58
+2(3w + 7) = 58</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snalg">3</div><div class="step-line lalg"></div></div>
+  <div class="step-right"><div class="step-label lbalg">Solve for w</div>
+  <div class="step-body">
+  <div class="math-block">6w + 14 = 58
+6w = 44
+w = 44/6 = 22/3 cm</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snalg">4</div><div class="step-line lalg"></div></div>
+  <div class="step-right"><div class="step-label lbalg">Find length and area</div>
+  <div class="step-body">Width = 22/3 cm. Length = 2(22/3) + 7 = 44/3 + 21/3 = 65/3 cm.
+  <div class="math-block">Area = (22/3) × (65/3) = 1430/9 ≈ 158.9 cm²</div>
+  <div class="answer-box">Width = 22/3 cm, Length = 65/3 cm, Area = 1430/9 cm² ≈ 158.9 cm²</div></div>
+</div></div>
+</div></div></div>
+
+<div class="sl">Common Misconceptions</div>
+<div class="mb"><h4>⚠ Top Algebra Mistakes</h4>
+<div class="mr"><div class="mw">−2(x − 3) = −2x − 6</div><div class="mo">−2(x − 3) = −2x + 6. The −2 multiplies BOTH terms: −2 × x = −2x and −2 × (−3) = +6.</div></div>
+<div class="mr"><div class="mw">When solving −3x &gt; 12, answer is x &gt; −4</div><div class="mo">Dividing by −3 reverses the sign: x &lt; −4. Always check: if x = −5, then −3(−5) = 15 &gt; 12 ✓. If x = −3, then −3(−3) = 9 &lt; 12 ✗ — so x &gt; −4 is wrong.</div></div>
+<div class="mr"><div class="mw">HCF of 6x² and 9x is 3x² (taking highest power)</div><div class="mo">HCF takes the LOWEST power: HCF(6x², 9x) = 3x. So 6x² − 9x = 3x(2x − 3), not 3x²(2 − 9/x).</div></div>
+</div>
+
+<div class="sl">Three-Tier Assignment</div>
+<div class="tgrid">
+<div class="tc t1"><div class="tch"><div class="ti">🌱</div><div><div class="tl">Tier 1 · Foundation</div><div class="tnm">Fluency & Recall</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">Expand and simplify fully, showing each expansion separately before collecting like terms: (a) <span class="m">4(3x − 2) − 2(x + 5)</span>, (b) <span class="m">−3(2x − 1) + 5(x − 4)</span>, (c) <span class="m">2(x + 3) − (4x − 7)</span>.</span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">Factorise completely (identify HCF of coefficients AND variables): (a) <span class="m">12a²b − 8ab²</span>, (b) <span class="m">15x²y + 10xy² − 5xy</span>. Verify each by expanding back. <span class="qtag tr">Recall</span></span></div>
+<div class="q"><span class="qn">3.</span><span class="qt">Solve each equation, showing every step: (a) <span class="m">5x − 7 = 3x + 9</span>, (b) <span class="m">3(2x − 4) = 2(x + 3)</span>, (c) <span class="m">2x/5 = 8</span>. Verify each answer by substitution.</span></div>
+<div class="q"><span class="qn">4.</span><span class="qt">Solve the inequality <span class="m">−3x + 2 ≤ 14</span>. Show all steps. Represent the solution on a number line, using the correct open or closed circle.</span></div>
+</div></div>
+<div class="tc t2"><div class="tch"><div class="ti">🔣</div><div><div class="tl">Tier 2 · Proficiency</div><div class="tnm">Apply & Connect</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">Solve: <span class="m">(3x+2)/4 − (2x−1)/3 = 1</span>. Show all steps including clearing fractions. Verify your answer. <span class="qtag ta">Apply</span></span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">The sum of three consecutive odd integers is 81. (a) If the smallest is n, express the other two in terms of n. (b) Form and solve an equation. (c) Verify your three integers are consecutive odds and sum to 81.</span></div>
+<div class="q"><span class="qn">3.</span><span class="qt">Find all integer values of x satisfying BOTH inequalities simultaneously: <span class="m">2x − 3 &gt; 7</span> and <span class="m">3x + 2 ≤ 26</span>. Solve each separately, then find the overlap. Represent on a number line.</span></div>
+</div></div>
+<div class="tc t3"><div class="tch"><div class="ti">💎</div><div><div class="tl">Tier 3 · Challenge</div><div class="tnm">Reason & Extend</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">The mean of n numbers is 15. When 4 is added to each number, the new mean is 19. When two additional numbers — 18 and 30 — are added to the original list, the mean becomes 16. (a) What does adding 4 to each tell you about the relationship between adding a constant and the mean? (b) Use this insight and the second condition to find n. Show full algebraic working. <span class="qtag te">Extend</span></span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">Prove algebraically that the product of any two consecutive even integers is always divisible by 8. Let the integers be 2k and 2k+2. Expand, factorise, and explicitly show the factor of 8. Then extend: prove that the product of any three consecutive integers is always divisible by 6.</span></div>
+</div></div>
+</div>
+</div>
+<!-- ======== T5: GEOMETRY ======== -->
+<div class="tp" id="t5">
+<div class="ds dg"></div>
+<div class="th">
+  <div><div class="tn">Topic 05 · Geometry & Mensuration</div><div class="tt">Angles, Polygons<br>& Mensuration</div>
+  <div class="td">Geometry gives us tools to reason about shapes, space, and measurement. Angle relationships in parallel lines and polygons follow logical rules that must be stated when used. Mensuration extends this to calculating perimeters, areas, and volumes — always requiring careful unit management and formula selection.</div></div>
+  <div class="sb">MOE G1.1–G2.2</div>
+</div>
+<div class="sl">Learning Objectives</div>
+<div class="objs">
+  <div class="oi"><div class="od"></div><span>Apply angle properties: parallel lines, triangles, polygons</span></div>
+  <div class="oi"><div class="od"></div><span>Calculate perimeter and area of composite 2D shapes</span></div>
+  <div class="oi"><div class="od"></div><span>Find arc length, sector area, and perimeter of sectors</span></div>
+  <div class="oi"><div class="od"></div><span>Calculate volume and total surface area of 3D solids</span></div>
+</div>
+<div class="sl">Diagram — Parallel Line Angle Relationships</div>
+<div class="dp">
+<div class="dh dhg"><span>Figure 5.1 — Angle Relationships with Parallel Lines (Z, F, C Shapes)</span><span>Geometry</span></div>
+<div class="db" style="display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;">
+<!-- Alternate angles (Z) -->
+<div style="text-align:center;">
+<svg width="170" height="155" viewBox="0 0 170 155">
+<text x="85" y="14" text-anchor="middle" font-size="11" fill="#7a3200" font-family="'Fira Code',monospace" font-weight="600">ALTERNATE (Z)</text>
+<line x1="20" y1="40" x2="150" y2="40" stroke="#7a3200" stroke-width="2"/>
+<line x1="20" y1="110" x2="150" y2="110" stroke="#7a3200" stroke-width="2"/>
+<!-- parallel arrows -->
+<text x="10" y="44" font-size="14" fill="#7a3200">›</text>
+<text x="10" y="114" font-size="14" fill="#7a3200">›</text>
+<!-- transversal -->
+<line x1="55" y1="25" x2="115" y2="130" stroke="#3a3620" stroke-width="1.8"/>
+<!-- angle arcs -->
+<path d="M 68 40 A 15 15 0 0 1 82 28" fill="none" stroke="#d4691e" stroke-width="2"/>
+<path d="M 89 110 A 15 15 0 0 1 103 122" fill="none" stroke="#d4691e" stroke-width="2"/>
+<text x="83" y="37" font-size="11" fill="#d4691e" font-weight="700">a</text>
+<text x="97" y="122" font-size="11" fill="#d4691e" font-weight="700">a</text>
+<text x="85" y="145" text-anchor="middle" font-size="10" fill="#7a3200">a = a (equal)</text>
+<text x="85" y="157" text-anchor="middle" font-size="9" fill="#7a8c70">Z-shape between lines</text>
+</svg>
+</div>
+<!-- Corresponding (F) -->
+<div style="text-align:center;">
+<svg width="170" height="155" viewBox="0 0 170 155">
+<text x="85" y="14" text-anchor="middle" font-size="11" fill="#7a3200" font-family="'Fira Code',monospace" font-weight="600">CORRESPONDING (F)</text>
+<line x1="20" y1="50" x2="150" y2="50" stroke="#7a3200" stroke-width="2"/>
+<line x1="20" y1="105" x2="150" y2="105" stroke="#7a3200" stroke-width="2"/>
+<text x="10" y="54" font-size="14" fill="#7a3200">›</text>
+<text x="10" y="109" font-size="14" fill="#7a3200">›</text>
+<!-- transversal -->
+<line x1="70" y1="20" x2="70" y2="135" stroke="#3a3620" stroke-width="1.8"/>
+<!-- angle arcs -->
+<path d="M 70 50 m 12 0 A 12 12 0 0 0 70 38" fill="none" stroke="#1a3a5c" stroke-width="2"/>
+<path d="M 70 105 m 12 0 A 12 12 0 0 0 70 93" fill="none" stroke="#1a3a5c" stroke-width="2"/>
+<text x="86" y="47" font-size="11" fill="#1a3a5c" font-weight="700">b</text>
+<text x="86" y="102" font-size="11" fill="#1a3a5c" font-weight="700">b</text>
+<text x="85" y="145" text-anchor="middle" font-size="10" fill="#7a3200">b = b (equal)</text>
+<text x="85" y="157" text-anchor="middle" font-size="9" fill="#7a8c70">Same-side F-shape</text>
+</svg>
+</div>
+<!-- Co-interior (C) -->
+<div style="text-align:center;">
+<svg width="170" height="155" viewBox="0 0 170 155">
+<text x="85" y="14" text-anchor="middle" font-size="11" fill="#7a3200" font-family="'Fira Code',monospace" font-weight="600">CO-INTERIOR (C)</text>
+<line x1="20" y1="50" x2="150" y2="50" stroke="#7a3200" stroke-width="2"/>
+<line x1="20" y1="105" x2="150" y2="105" stroke="#7a3200" stroke-width="2"/>
+<text x="10" y="54" font-size="14" fill="#7a3200">›</text>
+<text x="10" y="109" font-size="14" fill="#7a3200">›</text>
+<line x1="70" y1="20" x2="70" y2="135" stroke="#3a3620" stroke-width="1.8"/>
+<!-- angle arcs - both on same side, between lines -->
+<path d="M 58 50 A 12 12 0 0 0 70 62" fill="#d4691e" opacity="0.25" stroke="#d4691e" stroke-width="1.5"/>
+<path d="M 58 105 A 12 12 0 0 1 70 93" fill="#d4691e" opacity="0.25" stroke="#d4691e" stroke-width="1.5"/>
+<text x="52" y="64" font-size="11" fill="#d4691e" font-weight="700">c</text>
+<text x="52" y="98" font-size="11" fill="#d4691e" font-weight="700">d</text>
+<text x="85" y="145" text-anchor="middle" font-size="10" fill="#7a3200">c + d = 180°</text>
+<text x="85" y="157" text-anchor="middle" font-size="9" fill="#7a8c70">C-shape, supplementary</text>
+</svg>
+</div>
+<!-- Summary -->
+<div style="display:flex;flex-direction:column;justify-content:center;min-width:170px;">
+<table style="font-size:0.8rem;border-collapse:collapse;">
+<tr style="background:var(--geo-l);"><th style="padding:0.35rem 0.6rem;border:1px solid #e0c0a0;text-align:left;color:#7a3200;">Type</th><th style="padding:0.35rem 0.6rem;border:1px solid #e0c0a0;color:#7a3200;">Rule</th><th style="padding:0.35rem 0.6rem;border:1px solid #e0c0a0;color:#7a3200;">Shape</th></tr>
+<tr><td style="padding:0.35rem 0.6rem;border:1px solid var(--rule);">Alternate</td><td style="padding:0.35rem 0.6rem;border:1px solid var(--rule);color:#2d5a27;font-weight:600;">Equal</td><td style="padding:0.35rem 0.6rem;border:1px solid var(--rule);">Z</td></tr>
+<tr><td style="padding:0.35rem 0.6rem;border:1px solid var(--rule);">Corresponding</td><td style="padding:0.35rem 0.6rem;border:1px solid var(--rule);color:#2d5a27;font-weight:600;">Equal</td><td style="padding:0.35rem 0.6rem;border:1px solid var(--rule);">F</td></tr>
+<tr><td style="padding:0.35rem 0.6rem;border:1px solid var(--rule);">Co-interior</td><td style="padding:0.35rem 0.6rem;border:1px solid var(--rule);color:#c05a20;font-weight:600;">= 180°</td><td style="padding:0.35rem 0.6rem;border:1px solid var(--rule);">C</td></tr>
+</table>
+<div style="background:#faf5ec;border-radius:6px;padding:0.7rem 0.8rem;margin-top:0.6rem;font-size:0.8rem;color:#3a3620;line-height:1.7;">
+<strong>In exam:</strong> Always state the reason in full:<br>
+"∠ABC = ∠DEF<br>
+(alternate angles, AB ∥ CD)"
+</div>
+</div>
+</div>
+<div class="dc">When answering geometry questions, you must always state the angle property used as a reason — not just the answer. Examiners award separate marks for the reason. Use the exact wording: "alternate angles, [lines] ∥ [lines]" or "co-interior angles, [lines] ∥ [lines], supplementary."</div>
+</div>
+
+<div class="sl">Step-by-Step Worked Example — Arc Length, Sector Area & Composite Shape</div>
+<div class="we">
+<div class="weh"><span>Worked Example 5.1 — Composite Shape: Rectangle with Semicircle Removed</span><span>Full Step-by-Step</span></div>
+<div class="web">
+<div class="weq">A shape consists of a rectangle 14 cm × 8 cm with a semicircle of diameter 8 cm removed from one end. A sector with radius 5 cm and angle 120° is attached to the other end. Find: (a) the total area, (b) the perimeter. Use π = 3.142.</div>
+<div class="steps">
+<div class="step">
+  <div class="step-left"><div class="step-circle sngeo">1</div><div class="step-line lgeo"></div></div>
+  <div class="step-right"><div class="step-label lbgeo">Identify all parts and their dimensions</div>
+  <div class="step-body">Part A: rectangle, l = 14 cm, w = 8 cm.<br>
+  Part B: semicircle removed, diameter = 8 cm → radius = 4 cm.<br>
+  Part C: sector attached, r = 5 cm, θ = 120°.
+  <div class="tip-box">💡 Draw and label a sketch before calculating. This prevents using wrong radii or forgetting a part.</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle sngeo">2</div><div class="step-line lgeo"></div></div>
+  <div class="step-right"><div class="step-label lbgeo">Calculate the area of each part</div>
+  <div class="step-body">
+  <div class="math-block">Area of rectangle = 14 × 8 = 112 cm²
+Area of semicircle = ½ × π × r² = ½ × 3.142 × 4² = ½ × 3.142 × 16 = 25.14 cm²
+Area of sector = (θ/360) × π × r² = (120/360) × 3.142 × 5² = (1/3) × 3.142 × 25 = 26.18 cm²</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle sngeo">3</div><div class="step-line lgeo"></div></div>
+  <div class="step-right"><div class="step-label lbgeo">Combine to find total area</div>
+  <div class="step-body">
+  <div class="math-block">Total area = Rectangle − Semicircle + Sector
+= 112 − 25.14 + 26.18
+= 113.04 cm²</div>
+  <div class="answer-box">Total area ≈ 113.0 cm² (4 s.f.)</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle sngeo">4</div><div class="step-line lgeo"></div></div>
+  <div class="step-right"><div class="step-label lbgeo">Identify all perimeter edges</div>
+  <div class="step-body">Walk around the outside: top of rectangle (14 cm) + right side (8 cm, minus diameter of semicircle but add arc) + bottom of rectangle (14 cm) + arc of semicircle (replaces the straight edge) + two straight radii of sector + arc of sector. Actually:
+  <ul style="margin-top:0.5rem;font-size:0.87rem;line-height:1.8;">
+  <li>Two long sides of rectangle: 2 × 14 = 28 cm</li>
+  <li>One short side of rectangle (opposite the semicircle end): 8 cm</li>
+  <li>Semicircle arc (replaces the short side): π × r = 3.142 × 4 = 12.57 cm</li>
+  <li>Arc of sector: (120/360) × 2π × 5 = (1/3) × 2 × 3.142 × 5 = 10.47 cm</li>
+  <li>Two radii of sector: 2 × 5 = 10 cm</li>
+  </ul>
+  <div class="warn-box">⚠ When a shape is removed or added, the straight edge it replaces is NOT part of the perimeter — the curved edge is. Common error: counting both the straight edge and the arc.</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle sngeo">5</div><div class="step-line lgeo"></div></div>
+  <div class="step-right"><div class="step-label lbgeo">Sum all perimeter edges</div>
+  <div class="step-body">
+  <div class="math-block">Perimeter = 28 + 8 + 12.57 + 10.47 + 10 = 69.04 cm</div>
+  <div class="answer-box">Perimeter ≈ 69.0 cm (4 s.f.)</div></div>
+</div></div>
+</div></div></div>
+
+<div class="sl">Common Misconceptions</div>
+<div class="mb"><h4>⚠ Top Geometry Mistakes</h4>
+<div class="mr"><div class="mw">Interior angle sum of hexagon = 6 × 180° = 1080°</div><div class="mo">(n − 2) × 180° = (6−2) × 180° = 720°. The formula is (n−2), NOT n. You subtract 2 because any polygon can be divided into (n−2) triangles.</div></div>
+<div class="mr"><div class="mw">TSA of cylinder = 2πrh (forgetting the circular ends)</div><div class="mo">TSA = 2πr² + 2πrh. The two terms: 2πr² for the two circular ends + 2πrh for the curved lateral surface.</div></div>
+<div class="mr"><div class="mw">Perimeter of composite shape = sum of all original sides</div><div class="mo">Only count the outer boundary. Sides that become internal (inside the composite shape) are NOT part of the perimeter. Always trace the outside edge.</div></div>
+</div>
+
+<div class="sl">Three-Tier Assignment</div>
+<div class="tgrid">
+<div class="tc t1"><div class="tch"><div class="ti">🌱</div><div><div class="tl">Tier 1 · Foundation</div><div class="tnm">Fluency & Recall</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">Two parallel lines are cut by a transversal. One angle is (4x + 10)° and its co-interior angle is (2x + 50)°. (a) Write an equation and solve for x. (b) Find both angles. (c) State the angle property used. <span class="qtag tr">Recall</span></span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">Find the interior angle sum and each interior angle of: (a) a regular pentagon, (b) a regular octagon. Show the formula applied at each step.</span></div>
+<div class="q"><span class="qn">3.</span><span class="qt">A sector has radius 9 cm and angle 150°. Find: (a) arc length, (b) area of sector, (c) perimeter of the sector (including both radii). Use π = 3.142 and show full working.</span></div>
+<div class="q"><span class="qn">4.</span><span class="qt">A cylinder has radius 6 cm and height 10 cm. Find: (a) volume, (b) curved surface area, (c) total surface area. Give answers to 1 d.p. using π = 3.142.</span></div>
+</div></div>
+<div class="tc t2"><div class="tch"><div class="ti">📐</div><div><div class="tl">Tier 2 · Proficiency</div><div class="tnm">Apply & Connect</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">A park is shaped like a trapezium with parallel sides 90 m and 60 m, and perpendicular height 40 m. A circular pond of radius 8 m is inside the park. (a) Find the area of grass. (b) A path of uniform width 2 m surrounds the pond inside the park — find the area of the path. <span class="qtag ta">Apply</span></span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">A hollow metal pipe has outer radius 7 cm, inner radius 5 cm, and length 25 cm. (a) Find the volume of metal used. (b) Find the total surface area of the pipe (including both annular ends and both curved surfaces — inner and outer). Show the formula for each part.</span></div>
+<div class="q"><span class="qn">3.</span><span class="qt">A regular polygon has an exterior angle of 18°. (a) How many sides does it have? (b) Name the polygon. (c) Find each interior angle. (d) Find the sum of interior angles. (e) If each side is 5 cm, estimate whether the polygon looks more like a circle or a triangle.</span></div>
+</div></div>
+<div class="tc t3"><div class="tch"><div class="ti">💎</div><div><div class="tl">Tier 3 · Challenge</div><div class="tnm">Reason & Extend</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">A cone-shaped cup is made by cutting a sector from a flat circular sheet of radius 15 cm. The sector angle is 144°. (a) Find the arc length of the sector. (b) This arc length equals the circumference of the base of the cone — find the radius of the cone's base. (c) Find the vertical height of the cone using Pythagoras. (d) Find the volume of the cone. <span class="qtag te">Extend</span></span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">Prove that the exterior angle of a triangle equals the sum of the two non-adjacent interior angles. (a) Write a formal proof using the properties of angles on a straight line and angle sum of a triangle. (b) Hence find all angles in a triangle where one exterior angle is 128° and one interior angle is 47°. (c) Extend: prove that in a convex polygon, the sum of all exterior angles (one at each vertex) is always 360°, regardless of the number of sides.</span></div>
+</div></div>
+</div>
+</div>
+<!-- ======== T6: STATISTICS ======== -->
+<div class="tp" id="t6">
+<div class="ds dst"></div>
+<div class="th">
+  <div><div class="tn">Topic 06 · Statistics</div><div class="tt">Statistics &<br>Data Representation</div>
+  <div class="td">Statistics is the science of collecting, organising, and interpreting data. Rather than analysing every individual datum, statisticians use summary measures — mean, median, mode — and visual representations to communicate patterns and trends. Critically, the choice of which average to report can profoundly affect conclusions.</div></div>
+  <div class="sb">MOE S1.1–S1.3</div>
+</div>
+<div class="sl">Learning Objectives</div>
+<div class="objs">
+  <div class="oi"><div class="od"></div><span>Calculate mean, median, and mode for raw and grouped data</span></div>
+  <div class="oi"><div class="od"></div><span>Construct and interpret bar charts, histograms, and pie charts</span></div>
+  <div class="oi"><div class="od"></div><span>Construct and read stem-and-leaf diagrams (including back-to-back)</span></div>
+  <div class="oi"><div class="od"></div><span>Choose the appropriate average and justify the choice</span></div>
+</div>
+<div class="sl">Core Concepts</div>
+<div class="cgrid">
+<div class="cc sta"><h4>Mean — The Arithmetic Average</h4>
+<p><strong>Formula:</strong> Mean = Σx / n (sum of all values ÷ number of values). For a frequency table: Mean = Σfx / Σf, where f is frequency and x is the midpoint or value.</p>
+<p style="margin-top:0.5rem;"><strong>When to use:</strong> When data is roughly symmetric and has no extreme outliers. The mean uses ALL data values, so a single extreme value (outlier) can pull it significantly.</p>
+<p style="margin-top:0.5rem;"><strong>Working backwards:</strong> If mean and n are known, then sum = mean × n. This is frequently tested.</p>
+<div class="kb">Mean = Σfx / Σf (for frequency data)</div></div>
+<div class="cc sta"><h4>Median — The Middle Value</h4>
+<p>Arrange all values in ascending order. For n values: median is the ((n+1)/2)th value. For even n: median is the mean of the (n/2)th and (n/2 + 1)th values.</p>
+<p style="margin-top:0.5rem;"><strong>When to use:</strong> Best when data has outliers (extreme values) because the median is resistant to their influence. E.g., for house prices, the median is more representative than the mean.</p>
+<div class="kb">Even count: average the TWO middle values</div></div>
+<div class="cc sta"><h4>Mode — The Most Frequent</h4>
+<p>The value(s) that appear most frequently. A dataset can have one mode (unimodal), two modes (bimodal), or no mode (if all values appear equally often).</p>
+<p style="margin-top:0.5rem;"><strong>When to use:</strong> Best for categorical data (shoe size, favourite colour) or when the most "popular" value is needed. The mode is the only average that works for non-numerical data.</p>
+<div class="kb">Mode = most frequent (can have 0, 1, or 2+ modes)</div></div>
+<div class="cc sta"><h4>Choosing the Right Average</h4>
+<p><strong>Mean:</strong> uses all data; affected by outliers; best for symmetric distributions.</p>
+<p style="margin-top:0.3rem;"><strong>Median:</strong> resistant to outliers; best for skewed data (incomes, house prices).</p>
+<p style="margin-top:0.3rem;"><strong>Mode:</strong> only option for categorical data; best for "most popular."</p>
+<p style="margin-top:0.5rem;"><em>Example:</em> A company reports "average salary = $80,000." If the CEO earns $1M and 10 workers earn $40,000, the mean is misleading — the median ($40,000) better represents typical pay.</p>
+<div class="kb">Outliers present → use median over mean</div></div>
+</div>
+
+<div class="sl">Diagram — Stem-and-Leaf & Back-to-Back Diagram</div>
+<div class="dp">
+<div class="dh dhs"><span>Figure 6.1 — Stem-and-Leaf Diagram & Back-to-Back Comparison</span><span>Statistics</span></div>
+<div class="db" style="display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;align-items:flex-start;">
+<!-- Single stem and leaf -->
+<div>
+<svg width="230" height="200" viewBox="0 0 230 200" font-family="'Fira Code',monospace" font-size="12">
+<text x="115" y="14" text-anchor="middle" font-size="11" fill="#7a8c70" font-family="'Fira Code',monospace">Class A Test Scores</text>
+<rect x="5" y="20" width="220" height="160" rx="6" fill="#f5f0e8" stroke="#e0d8cc" stroke-width="1.5"/>
+<!-- Header -->
+<rect x="5" y="20" width="220" height="24" rx="6" fill="#f0e8d8"/>
+<text x="68" y="36" text-anchor="middle" font-weight="600" fill="#5a1a5a">Stem</text>
+<text x="160" y="36" text-anchor="middle" font-weight="600" fill="#5a1a5a">Leaves</text>
+<line x1="5" y1="44" x2="225" y2="44" stroke="#e0d8cc" stroke-width="1"/>
+<line x1="100" y1="20" x2="100" y2="180" stroke="#d0c8bc" stroke-width="1"/>
+<!-- Data rows -->
+<text x="68" y="62" text-anchor="middle" fill="#5a1a5a">3</text>
+<text x="115" y="62" fill="#3a3620">2  5  8</text>
+<text x="68" y="85" text-anchor="middle" fill="#5a1a5a">4</text>
+<text x="115" y="85" fill="#3a3620">1  1  4  7  9</text>
+<text x="68" y="108" text-anchor="middle" fill="#5a1a5a">5</text>
+<text x="115" y="108" fill="#3a3620">0  3  6  6  8</text>
+<text x="68" y="131" text-anchor="middle" fill="#5a1a5a">6</text>
+<text x="115" y="131" fill="#3a3620">2  4  5  9</text>
+<text x="68" y="154" text-anchor="middle" fill="#5a1a5a">7</text>
+<text x="115" y="154" fill="#3a3620">1  3</text>
+<!-- Key -->
+<text x="115" y="178" text-anchor="middle" font-size="9.5" fill="#7a8c70">Key: 4|1 = 41 marks</text>
+</svg>
+<div style="font-size:0.79rem;color:#3a3620;margin-top:0.4rem;max-width:220px;line-height:1.6;">
+<strong>Reading:</strong> Stem = tens digit, leaf = units digit. 4|1 means 41. Leaves should be in ascending order.<br>
+<strong>Median:</strong> 19 values → 10th value = 56 marks.<br>
+<strong>Mode:</strong> 41 and 56 (both appear twice).
+</div>
+</div>
+<!-- Back-to-back -->
+<div>
+<svg width="280" height="200" viewBox="0 0 280 200" font-family="'Fira Code',monospace" font-size="11">
+<text x="140" y="14" text-anchor="middle" font-size="11" fill="#7a8c70" font-family="'Fira Code',monospace">Class A vs Class B</text>
+<rect x="5" y="20" width="270" height="160" rx="6" fill="#f5f0e8" stroke="#e0d8cc" stroke-width="1.5"/>
+<rect x="5" y="20" width="270" height="24" rx="6" fill="#f0e8d8"/>
+<text x="58" y="36" text-anchor="middle" font-weight="600" fill="#1a3a5c">Class A</text>
+<text x="140" y="36" text-anchor="middle" font-weight="600" fill="#5a1a5a">Stem</text>
+<text x="215" y="36" text-anchor="middle" font-weight="600" fill="#2d5a27">Class B</text>
+<line x1="5" y1="44" x2="275" y2="44" stroke="#e0d8cc" stroke-width="1"/>
+<line x1="100" y1="20" x2="100" y2="180" stroke="#d0c8bc" stroke-width="1"/>
+<line x1="178" y1="20" x2="178" y2="180" stroke="#d0c8bc" stroke-width="1"/>
+<!-- Data: A leaves read right-to-left -->
+<text x="95" y="62" text-anchor="end" fill="#1a3a5c">8  5  2</text>
+<text x="140" y="62" text-anchor="middle" fill="#5a1a5a">3</text>
+<text x="183" y="62" fill="#2d5a27">3  6  7</text>
+<text x="95" y="85" text-anchor="end" fill="#1a3a5c">9  7  4  1  1</text>
+<text x="140" y="85" text-anchor="middle" fill="#5a1a5a">4</text>
+<text x="183" y="85" fill="#2d5a27">0  2  5  8</text>
+<text x="95" y="108" text-anchor="end" fill="#1a3a5c">8  6  6  3  0</text>
+<text x="140" y="108" text-anchor="middle" fill="#5a1a5a">5</text>
+<text x="183" y="108" fill="#2d5a27">1  4  4  7  9</text>
+<text x="95" y="131" text-anchor="end" fill="#1a3a5c">9  5  4  2</text>
+<text x="140" y="131" text-anchor="middle" fill="#5a1a5a">6</text>
+<text x="183" y="131" fill="#2d5a27">0  3  8</text>
+<text x="95" y="154" text-anchor="end" fill="#1a3a5c">3  1</text>
+<text x="140" y="154" text-anchor="middle" fill="#5a1a5a">7</text>
+<text x="183" y="154" fill="#2d5a27">2</text>
+<text x="140" y="178" text-anchor="middle" font-size="9.5" fill="#7a8c70">Key: 4|1 = 41 (both classes)</text>
+</svg>
+<div style="font-size:0.79rem;color:#3a3620;margin-top:0.4rem;max-width:270px;line-height:1.6;">
+Class A leaves read <strong>right-to-left</strong> (away from stem). Class B reads left-to-right. This lets you compare distributions visually at a glance.
+</div>
+</div>
+</div>
+<div class="dc">Back-to-back stem-and-leaf diagrams are particularly useful for comparing two datasets. By reading off both sides from the same stem, you can immediately see differences in spread, skewness, and typical values. Always include a key in exam answers.</div>
+</div>
+
+<div class="sl">Step-by-Step Worked Example — Frequency Table Mean and Median</div>
+<div class="we">
+<div class="weh"><span>Worked Example 6.1 — Mean and Median from a Frequency Table</span><span>Full Step-by-Step</span></div>
+<div class="web">
+<div class="weq">The frequency table shows the number of books read by 25 students last month. Find the mean, median, and mode. State which average best represents the typical student and justify your choice.</div>
+<table style="border-collapse:collapse;font-family:'Fira Code',monospace;font-size:0.86rem;margin:0.6rem 0 1rem 0;">
+<tr style="background:#f0e8f0;"><th style="padding:0.45rem 0.9rem;border:1px solid #d8c8d8;color:#5a1a5a;">Books (x)</th><th style="padding:0.45rem 0.9rem;border:1px solid #d8c8d8;color:#5a1a5a;">Frequency (f)</th><th style="padding:0.45rem 0.9rem;border:1px solid #d8c8d8;color:#5a1a5a;">fx</th><th style="padding:0.45rem 0.9rem;border:1px solid #d8c8d8;color:#5a1a5a;">Cumulative f</th></tr>
+<tr><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">1</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">3</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">3</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">3</td></tr>
+<tr><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">2</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">5</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">10</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">8</td></tr>
+<tr><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">3</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">8</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">24</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">16</td></tr>
+<tr><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">4</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">6</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">24</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">22</td></tr>
+<tr><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">10</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">3</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">30</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">25</td></tr>
+<tr style="background:#f0e8f0;font-weight:600;"><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);">Total</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">25</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);text-align:center;">91</td><td style="padding:0.45rem 0.9rem;border:1px solid var(--rule);"></td></tr>
+</table>
+<div class="steps">
+<div class="step">
+  <div class="step-left"><div class="step-circle snsta">1</div><div class="step-line lsta"></div></div>
+  <div class="step-right"><div class="step-label lbsta">Calculate the mean</div>
+  <div class="step-body">
+  <div class="math-block">Mean = Σfx / Σf = 91 / 25 = 3.64 books</div>
+  This is pulled upward by the three students who read 10 books — notice 3.64 is above the value 3 which has the highest frequency.</div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snsta">2</div><div class="step-line lsta"></div></div>
+  <div class="step-right"><div class="step-label lbsta">Find the median position</div>
+  <div class="step-body">n = 25 (odd) → Median is at position (25 + 1)/2 = 13th value.
+  <div class="math-block">Cumulative frequency: 
+  After x=1: 3 values (positions 1–3)
+  After x=2: 8 values (positions 4–8)
+  After x=3: 16 values (positions 9–16) ← 13th falls here</div>
+  So the 13th value is in the x = 3 group.
+  <div class="answer-box">Median = 3 books</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snsta">3</div><div class="step-line lsta"></div></div>
+  <div class="step-right"><div class="step-label lbsta">Find the mode</div>
+  <div class="step-body">The value with highest frequency is x = 3 (frequency = 8).
+  <div class="answer-box">Mode = 3 books</div></div>
+</div></div>
+<div class="step">
+  <div class="step-left"><div class="step-circle snsta">4</div><div class="step-line lsta"></div></div>
+  <div class="step-right"><div class="step-label lbsta">Justify which average best represents the data</div>
+  <div class="step-body">
+  <div class="math-block">Mean = 3.64, Median = 3, Mode = 3</div>
+  The mean (3.64) is inflated by the 3 students reading 10 books — these are outliers. The <strong>median (3)</strong> or <strong>mode (3)</strong> better represent the typical student since most read 2–4 books. For this data, the median is the most appropriate average because it is unaffected by the outliers (the 10-book readers).
+  <div class="tip-box">💡 In exam questions asking "which average is most appropriate," always look for outliers. If present, argue for the median. If data is categorical, argue for the mode. If symmetric with no outliers, the mean is fine.</div></div>
+</div></div>
+</div></div></div>
+
+<div class="sl">Common Misconceptions</div>
+<div class="mb"><h4>⚠ Top Statistics Mistakes</h4>
+<div class="mr"><div class="mw">Median of {3, 7, 8, 12} = 8 (picking the higher middle)</div><div class="mo">n = 4 (even) → median = average of 2nd and 3rd values = (7+8)/2 = 7.5. Always average the two middle values for even counts.</div></div>
+<div class="mr"><div class="mw">Mean is always the best average to use.</div><div class="mo">Mean is distorted by outliers. When data has extreme values (very high or very low), median gives a more representative average. Always look at the data before choosing.</div></div>
+<div class="mr"><div class="mw">In a frequency table, mean = Σx / n (ignoring frequencies)</div><div class="mo">Mean = Σfx / Σf. Each value x must be multiplied by its frequency f before summing. Ignoring frequencies drastically underestimates or overestimates the mean.</div></div>
+</div>
+
+<div class="sl">Three-Tier Assignment</div>
+<div class="tgrid">
+<div class="tc t1"><div class="tch"><div class="ti">🌱</div><div><div class="tl">Tier 1 · Foundation</div><div class="tnm">Fluency & Recall</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">Find the mean, median, and mode for: 5, 8, 3, 9, 3, 12, 3, 7, 10, 6. Show all working including sorting the data and the median position formula. <span class="qtag tr">Recall</span></span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">25 students choose their favourite subject: 10 Maths, 8 Science, 7 English. (a) Calculate the angle for each sector in a pie chart (show formula). (b) State which average can be used for this data and why.</span></div>
+<div class="q"><span class="qn">3.</span><span class="qt">Construct a stem-and-leaf diagram for these scores: 23, 45, 31, 28, 52, 47, 35, 51, 42, 38, 29, 55, 44. Include a key. Then find the median by reading the diagram.</span></div>
+</div></div>
+<div class="tc t2"><div class="tch"><div class="ti">📊</div><div><div class="tl">Tier 2 · Proficiency</div><div class="tnm">Apply & Analyse</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">The mean of 8 numbers is 14. When a 9th number is added, the new mean becomes 15. (a) Find the sum of the original 8 numbers. (b) Find the 9th number. (c) What is the new sum? Verify: (new sum)/(9) = 15. <span class="qtag ta">Apply</span></span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">A frequency table shows test scores (0–10: 2 students, 11–20: 5 students, 21–30: 9 students, 31–40: 7 students, 41–50: 2 students). (a) Calculate the estimated mean using midpoints. (b) Identify the modal class. (c) Find the median class. (d) Explain why we call the mean "estimated" for grouped data.</span></div>
+<div class="q"><span class="qn">3.</span><span class="qt">A back-to-back stem-and-leaf diagram shows: Class A range = 48, median = 54; Class B range = 22, median = 61. Write four comparative statements about the two classes' performance, using the statistical terms: median, range, distribution, and spread.</span></div>
+</div></div>
+<div class="tc t3"><div class="tch"><div class="ti">💎</div><div><div class="tl">Tier 3 · Challenge</div><div class="tnm">Reason & Extend</div></div></div>
+<div class="tb">
+<div class="q"><span class="qn">1.</span><span class="qt">Five positive integers have: mean = 12, median = 11, mode = 9, and range = 15. (a) Write equations/constraints for each condition. (b) Find all five integers step-by-step, explaining the reasoning at each deduction. (c) Verify all four conditions are satisfied. <span class="qtag te">Extend</span></span></div>
+<div class="q"><span class="qn">2.</span><span class="qt">A company announces its "average" employee salary as $72,000. Investigating further, you find: 1 CEO earning $500,000, 1 manager earning $90,000, and 8 workers earning $38,000 each. (a) Calculate the mean, median, and mode. (b) Which average did the company use? (c) Which is most representative of a typical worker's salary? (d) Write a critical analysis (150 words) evaluating the use of statistics in this real-world context, including the concept of "statistical manipulation."</span></div>
+</div></div>
+</div>
+</div>
+
+<div class="pf">
+  <span>Secondary 1 Mathematics — G3 Comprehensive Step-by-Step Edition</span>
+  <span>Singapore MOE · N1–N2, A1, G1–G2, S1 · 2024 Syllabus</span>
+  <span>6 Topics · Detailed Worked Examples · 3-Tier Assignments Each</span>
+</div>
+</main>
+<script>
+function showT(id,btn){
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:document.querySelector('main').offsetTop-10,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
